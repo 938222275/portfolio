@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Backend Portfolio</title>
+  <style>
+    :root {
+      --bg: #070616;
+      --card-bg: rgba(19, 20, 46, 0.72);
+      --card-border: rgba(139, 92, 246, 0.24);
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --sub: #94a3b8;
+      --purple: #7c3aed;
+      --indigo: #4f46e5;
+      --cyan: #38bdf8;
+      --pink: #a855f7;
+      --green: #22c55e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.45;
+      padding-bottom: 92px;
+    }
+
+    /* Cosmic purple mountain backdrop + subtle floating aura */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, #09081d 0%, #050511 100%);
+    }
+
+    .aura {
+      position: absolute;
+      inset: -15%;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(124, 58, 237, 0.36), transparent 48%),
+        radial-gradient(circle at 14% 38%, rgba(56, 189, 248, 0.17), transparent 42%),
+        radial-gradient(circle at 86% 70%, rgba(168, 85, 247, 0.24), transparent 46%);
+      animation: auraFloat 12s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes auraFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(0, -18px, 0) scale(1.05); }
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 18% 14%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 78% 12%, rgba(56, 189, 248, 0.7), transparent),
+        radial-gradient(1px 1px at 42% 22%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 88% 36%, rgba(168, 85, 247, 0.75), transparent),
+        radial-gradient(1px 1px at 12% 48%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 64% 44%, rgba(56, 189, 248, 0.55), transparent);
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.95; }
+    }
+
+    .mountains {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55vh;
+      opacity: 0.48;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    /* Glass Cards + Tap Animation */
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(4, 3, 18, 0.45);
+      transition: border-color 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(168, 85, 247, 0.48);
+      transform: translateY(-2px);
+    }
+
+    .card:active,
+    .is-popped {
+      animation: cardPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border-color: rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 26px rgba(124, 58, 237, 0.45);
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.96); }
+      72% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.42), transparent 70%);
+      pointer-events: none;
+      animation: rippleAnim 0.55s ease-out forwards;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 13px;
+    }
+
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.14s; }
+    .d3 { animation-delay: 0.22s; }
+    .d4 { animation-delay: 0.30s; }
+    .d5 { animation-delay: 0.38s; }
+    .d6 { animation-delay: 0.46s; }
+    .d7 { animation-delay: 0.54s; }
+    .d8 { animation-delay: 0.62s; }
+
+    @keyframes heroEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 114px;
+      height: 114px;
+      padding: 4px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--cyan), var(--purple), var(--pink), var(--cyan));
+      animation: spinRing 6s linear infinite;
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.55);
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0d0c24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #e9d5ff;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .online-dot {
+      position: absolute;
+      z-index: 2;
+      right: 6px;
+      bottom: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 3px solid #09081d;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    h1.name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      min-height: 2rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.3rem;
+      background: var(--cyan);
+      vertical-align: -2px;
+      animation: blink 0.9s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .verified {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      color: var(--sub);
+      max-width: 360px;
+    }
+
+    /* Social Quick Row */
+    .social-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 2px 0;
+    }
+
+    .social-icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .social-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* 2-col Info Pills */
+    .grid-2 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .mini-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(56, 189, 248, 0.25));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #e9d5ff;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .mini-label {
+      font-size: 0.72rem;
+      color: var(--sub);
+    }
+
+    .mini-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Terminal Activity Box */
+    .activity-card {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-left: 3px solid var(--pink);
+    }
+
+    .term-line {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .activity-text {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    /* 3-col Stats */
+    .grid-3 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      padding: 12px 8px;
+      text-align: center;
+      border-radius: 16px;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    /* Neon Gradient CTA Button with Shimmer */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      box-shadow: 0 8px 26px rgba(124, 58, 237, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.6s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 60% { left: -60%; }
+      100% { left: 130%; }
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .sec-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.38), rgba(79, 70, 229, 0.18));
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
+      color: #ddd6fe;
+      animation: floatIcon 3.8s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .sec-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .sec-head p {
+      font-size: 0.86rem;
+      color: var(--sub);
+    }
+
+    /* Skills Grouped Cards */
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+    }
+
+    .ring-box svg {
+      width: 62px;
+      height: 62px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-progress {
+      transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-val {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .skill-group-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .skill-group-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .chip:active {
+      transform: scale(0.93);
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    /* Project Cards */
+    .project-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .proj-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b, #3b0764);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      color: var(--cyan);
+      font-size: 1rem;
+    }
+
+    .proj-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .proj-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .proj-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .proj-desc {
+      font-size: 0.82rem;
+      color: var(--sub);
+      margin-bottom: 8px;
+    }
+
+    .proj-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--indigo), var(--pink));
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .project-card:hover .proj-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Contact List Buttons */
+    .contact-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .contact-btn small {
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .location-note {
+      font-size: 0.84rem;
+      color: var(--sub);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--sub);
+      text-align: center;
+    }
+
+    /* Scroll Reveal */
+    .reveal,
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible,
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bottom Fixed App Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 50;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(11, 10, 30, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(139, 92, 246, 0.25);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--sub);
+      font-size: 0.68rem;
+      font-weight: 600;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+    }
+
+    .nav-item:active {
+      transform: scale(0.93);
+    }
+
+    .nav-item.active {
+      color: #fff;
+      background: rgba(124, 58, 237, 0.22);
+    }
+
+    .nav-item.active svg {
+      color: var(--pink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .hero-anim, .reveal, .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop">
+    <div class="aura"></div>
+    <div class="stars"></div>
+    <svg class="mountains" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="mtGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#050511" stop-opacity="0.95" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#mtGrad)" d="M0,320 L160,210 L320,290 L520,140 L720,270 L940,120 L1140,250 L1320,170 L1440,240 L1440,480 L0,480 Z"></path>
+      <path fill="#0a0820" fill-opacity="0.7" d="M0,380 L210,270 L420,360 L660,230 L880,340 L1120,220 L1440,330 L1440,480 L0,480 Z"></path>
+    </svg>
+  </div>
+
+  <main class="container">
+    <!-- Top Status Bar -->
+    <div class="topbar">
+      <span class="pill">
+        <span class="status-dot"></span>
+        <span id="api-status">UZ · 200 OK</span>
+      </span>
+    </div>
+
+    <!-- Hero / Profile -->
+    <section class="hero reveal is-visible" id="home">
+      <div class="avatar-wrap hero-anim d1">
+        <div class="avatar-inner" id="avatar-box">&lt;/&gt;</div>
+        <span class="online-dot"></span>
+      </div>
+
+      <div class="hero-anim d2">
+        <div class="name-row">
+          <h1 class="name" id="profile-name"></h1><span class="cursor"></span>
+          <svg class="verified" viewBox="0 0 24 24" fill="none" aria-label="Verified">
+            <circle cx="12" cy="12" r="10" fill="#3b82f6"/>
+            <path d="M8.5 12.5l2.3 2.3 4.8-5.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="role" id="profile-title">Python Backend Developer</p>
+      </div>
+
+      <p class="bio hero-anim d3" id="profile-bio">Yuklanmoqda...</p>
+
+      <div class="social-row hero-anim d4" id="social-icons"></div>
+
+      <div class="grid-2 hero-anim d5">
+        <div class="card mini-card">
+          <div class="mini-icon">BE</div>
+          <div>
+            <div class="mini-label">Yo‘nalish</div>
+            <div class="mini-val" id="focus-area">Backend</div>
+          </div>
+        </div>
+        <div class="card mini-card">
+          <div class="mini-icon">&lt;/&gt;</div>
+          <div>
+            <div class="mini-label">Asosiy til</div>
+            <div class="mini-val" id="main-lang">Python</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card activity-card hero-anim d6">
+        <div class="term-line">
+          <span>$ status --live</span>
+          <span>HOZIRGI FAOLIYAT</span>
+        </div>
+        <div class="activity-text" id="current-activity">Python va Django bilan API loyihalar yaratish</div>
+      </div>
+
+      <div class="grid-3 hero-anim d7">
+        <div class="card stat-card">
+          <div class="stat-num" id="stat-projects">0+</div>
+          <div class="stat-label">Loyihalar</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num" id="stat-skills">0+</div>
+          <div class="stat-label">Texnologiya</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num" id="stat-exp">1+</div>
+          <div class="stat-label">Yil tajriba</div>
+        </div>
+      </div>
+
+      <a href="#projects" class="btn-primary hero-anim d8">
+        <span>Loyihalarim</span>
+        <span>↓</span>
+      </a>
+    </section>
+
+    <!-- Skills -->
+    <section class="stack-col reveal" id="skills">
+      <div class="sec-head">
+        <div class="sec-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 12l10 5 10-5"/>
+            <path d="M2 17l10 5 10-5"/>
+          </svg>
+        </div>
+        <h2>Texnologiyalarim</h2>
+        <p>Bilim va ko‘nikmalarim</p>
+      </div>
+      <div class="stack-col" id="skills-list">
+        <div class="card empty">Yuklanmoqda...</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="stack-col reveal" id="projects">
+      <div class="sec-head">
+        <div class="sec-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <h2>Mening loyihalarim</h2>
+        <p>Amaliyotda yaratgan backend yechimlarim</p>
+      </div>
+      <div class="stack-col" id="projects-list">
+        <div class="card empty">Yuklanmoqda...</div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="stack-col reveal" id="contacts">
+      <div class="sec-head">
+        <div class="sec-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </div>
+        <h2>Men bilan bog‘laning</h2>
+        <p>Savol yoki hamkorlik uchun yozing</p>
+      </div>
+
+      <div class="stack-col" id="contacts-list">
+        <div class="card empty">Yuklanmoqda...</div>
+      </div>
+
+      <div class="card location-note" id="location-box">
+        <span>📍</span>
+        <span id="location-text">Toshkent, O'zbekiston</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom App Navigation -->
+  <nav class="bottom-nav" aria-label="Asosiy menyu">
+    <a href="#home" class="nav-item active" data-section="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>Bosh sahifa</span>
+    </a>
+    <a href="#skills" class="nav-item" data-section="skills">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+      </svg>
+      <span>Ko‘nikmalar</span>
+    </a>
+    <a href="#projects" class="nav-item" data-section="projects">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span>Loyihalar</span>
+    </a>
+    <a href="#contacts" class="nav-item" data-section="contacts">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>Aloqa</span>
+    </a>
+  </nav>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const safeUrl = (url) => {
+      if (!url) return "#";
+      const trimmed = url.trim();
+      return /^(https?:|mailto:)/i.test(trimmed) ? trimmed : "#";
+    };
+
+    const spawnRipple = (card, event) => {
+      if (reduceMotion) return;
+      const rect = card.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 0.6;
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${(event.clientX ? event.clientX - rect.left : rect.width / 2) - size / 2}px`;
+      ripple.style.top = `${(event.clientY ? event.clientY - rect.top : rect.height / 2) - size / 2}px`;
+      card.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    };
+
+    const popElement = (el, event) => {
+      el.classList.remove("is-popped");
+      void el.offsetWidth;
+      el.classList.add("is-popped");
+      if (el.classList.contains("card")) spawnRipple(el, event);
+    };
+
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest(".card, .chip, .btn-primary, .contact-btn, .social-icon-btn");
+      if (target) popElement(target, e);
+    });
+
+    const typeText = (el, text) => {
+      if (reduceMotion) {
+        el.textContent = text;
+        return;
+      }
+      el.textContent = "";
+      let i = 0;
+      const step = () => {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i += 1;
+          setTimeout(step, 55);
+        }
+      };
+      step();
+    };
+
+    const animateCounter = (el, rawValue) => {
+      const text = String(rawValue || "0+");
+      const match = text.match(/^(\d+)(.*)$/);
+      if (!match || reduceMotion) {
+        el.textContent = text;
+        return;
+      }
+      const target = Number(match[1]);
+      const suffix = match[2] || "";
+      const start = performance.now();
+      const duration = 700;
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const navItems = document.querySelectorAll(".nav-item[data-section]");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            const circle = entry.target.querySelector(".ring-progress");
+            if (circle && circle.dataset.offset) {
+              circle.style.strokeDashoffset = circle.dataset.offset;
+            }
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navItems.forEach((n) => n.classList.toggle("active", n.dataset.section === entry.target.id));
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => {
+      revealObserver.observe(el);
+      if (el.id) navObserver.observe(el);
+    });
+
+    const getSocialSvg = (label) => {
+      const l = label.toLowerCase();
+      if (l.includes("telegram")) {
+        return '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
+      }
+      if (l.includes("github")) {
+        return '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>';
+      }
+      if (l.includes("mail") || l.includes("email")) {
+        return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>';
+      }
+      return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/></svg>';
+    };
+
+    const renderSkills = (skills) => {
+      const list = document.getElementById("skills-list");
+      animateCounter(document.getElementById("stat-skills"), `${skills.length}+`);
+      list.innerHTML = "";
+      if (!skills.length) {
+        list.innerHTML = '<div class="card empty">Hozircha bilimlar qo‘shilmagan.</div>';
+        return;
+      }
+
+      const groups = new Map();
+      skills.forEach((s) => {
+        const cat = s.category || "Backend Development";
+        if (!groups.has(cat)) groups.set(cat, []);
+        groups.get(cat).push(s);
+      });
+
+      const circumference = 2 * Math.PI * 24;
+      let idx = 0;
+      groups.forEach((items, category) => {
+        const avg = Math.min(
+          100,
+          Math.max(0, Math.round(items.reduce((acc, s) => acc + (Number(s.percent) || 90), 0) / items.length))
+        );
+        const offset = circumference - (avg / 100) * circumference;
+
+        const card = document.createElement("div");
+        card.className = "card skill-group reveal-item";
+        card.style.transitionDelay = `${idx * 80}ms`;
+        idx += 1;
+
+        const ring = document.createElement("div");
+        ring.className = "ring-box";
+        ring.innerHTML = `
+          <svg viewBox="0 0 60 60">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5"/>
+            <circle class="ring-progress" cx="30" cy="30" r="24" fill="none" stroke="url(#ringGrad)" stroke-width="5"
+              stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}"
+              data-offset="${offset}"/>
+          </svg>
+          <div class="ring-val">${avg}%</div>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "skill-group-body";
+
+        const title = document.createElement("div");
+        title.className = "skill-group-title";
+        title.textContent = category;
+
+        const chips = document.createElement("div");
+        chips.className = "chips";
+        items.forEach((skill) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip";
+          chip.textContent = skill.name;
+          chips.appendChild(chip);
+        });
+
+        body.append(title, chips);
+        card.append(ring, body);
+        list.appendChild(card);
+        revealObserver.observe(card);
+      });
+    };
+
+    const renderProjects = (projects) => {
+      const list = document.getElementById("projects-list");
+      animateCounter(document.getElementById("stat-projects"), `${projects.length}+`);
+      list.innerHTML = "";
+      if (!projects.length) {
+        list.innerHTML = '<div class="card empty">Hozircha loyihalar qo‘shilmagan.</div>';
+        return;
+      }
+      projects.forEach((project, idx) => {
+        const card = document.createElement("a");
+        card.className = "card project-card reveal-item";
+        card.style.transitionDelay = `${idx * 80}ms`;
+        card.href = safeUrl(project.url);
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        const thumb = document.createElement("div");
+        thumb.className = "proj-thumb";
+        if (project.image_url) {
+          const img = document.createElement("img");
+          img.src = safeUrl(project.image_url);
+          img.alt = project.title;
+          thumb.appendChild(img);
+        } else {
+          thumb.textContent = "{API}";
+        }
+
+        const body = document.createElement("div");
+        body.className = "proj-body";
+
+        const title = document.createElement("div");
+        title.className = "proj-title";
+        title.textContent = project.title;
+
+        const desc = document.createElement("p");
+        desc.className = "proj-desc";
+        desc.textContent = project.description;
+
+        body.append(title, desc);
+
+        if (project.tech_stack) {
+          const chips = document.createElement("div");
+          chips.className = "chips";
+          project.tech_stack.split(",").forEach((t) => {
+            const label = t.trim();
+            if (label) {
+              const span = document.createElement("span");
+              span.className = "chip";
+              span.textContent = label;
+              chips.appendChild(span);
+            }
+          });
+          body.appendChild(chips);
+        }
+
+        const arrow = document.createElement("div");
+        arrow.className = "proj-arrow";
+        arrow.textContent = "→";
+
+        card.append(thumb, body, arrow);
+        list.appendChild(card);
+        revealObserver.observe(card);
+      });
+    };
+
+    const renderContacts = (contacts) => {
+      const socialRow = document.getElementById("social-icons");
+      const list = document.getElementById("contacts-list");
+      socialRow.innerHTML = "";
+      list.innerHTML = "";
+
+      if (!contacts || !contacts.length) {
+        list.innerHTML = '<div class="card empty">Hozircha aloqa havolalari qo‘shilmagan.</div>';
+        return;
+      }
+
+      contacts.forEach((contact, idx) => {
+        const href = safeUrl(contact.url);
+        const isMail = contact.url.trim().toLowerCase().startsWith("mailto:");
+
+        const iconBtn = document.createElement("a");
+        iconBtn.className = "social-icon-btn";
+        iconBtn.href = href;
+        iconBtn.title = contact.label;
+        iconBtn.setAttribute("aria-label", contact.label);
+        if (!isMail) {
+          iconBtn.target = "_blank";
+          iconBtn.rel = "noopener noreferrer";
+        }
+        iconBtn.innerHTML = getSocialSvg(contact.label);
+        socialRow.appendChild(iconBtn);
+
+        const rowBtn = document.createElement("a");
+        rowBtn.className = "card contact-btn reveal-item";
+        rowBtn.style.transitionDelay = `${idx * 70}ms`;
+        rowBtn.href = href;
+        if (!isMail) {
+          rowBtn.target = "_blank";
+          rowBtn.rel = "noopener noreferrer";
+        }
+        const label = document.createElement("span");
+        label.textContent = contact.label;
+        const arrow = document.createElement("small");
+        arrow.textContent = "ochish ↗";
+        rowBtn.append(label, arrow);
+        list.appendChild(rowBtn);
+        revealObserver.observe(rowBtn);
+      });
+    };
+
+    async function loadPortfolio() {
+      try {
+        const [profileRes, skillsRes, projectsRes] = await Promise.all([
+          fetch("/api/profile/"),
+          fetch("/api/skills/"),
+          fetch("/api/projects/"),
+        ]);
+
+        if (!profileRes.ok || !skillsRes.ok || !projectsRes.ok) {
+          throw new Error("API xatosi");
+        }
+
+        const [profile, skills, projects] = await Promise.all([
+          profileRes.json(),
+          skillsRes.json(),
+          projectsRes.json(),
+        ]);
+
+        const name = profile.name || "Backend Developer";
+        typeText(document.getElementById("profile-name"), name);
+        document.getElementById("profile-title").textContent = profile.title || "Python Backend Developer";
+        document.getElementById("profile-bio").textContent =
+          profile.bio || "Python va Django bilan ishonchli backend tizimlar yarataman.";
+        document.getElementById("focus-area").textContent = profile.focus_area || "Backend";
+        document.getElementById("main-lang").textContent = profile.main_language || "Python";
+        document.getElementById("current-activity").textContent =
+          profile.current_activity || "Python va Django bilan API loyihalar yaratish";
+        animateCounter(document.getElementById("stat-exp"), profile.experience_years || "1+");
+        document.getElementById("location-text").textContent = profile.location || "Toshkent, O'zbekiston";
+
+        const avatarBox = document.getElementById("avatar-box");
+        if (profile.avatar_url) {
+          avatarBox.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = safeUrl(profile.avatar_url);
+          img.alt = name;
+          avatarBox.appendChild(img);
+        }
+
+        renderSkills(skills);
+        renderProjects(projects);
+        renderContacts(profile.contacts);
+      } catch (err) {
+        document.getElementById("api-status").textContent = "ERR";
+        document.getElementById("profile-name").textContent = "Backend Developer";
+        document.getElementById("profile-bio").textContent = "Ma'lumotlarni yuklab bo'lmadi.";
+      }
+    }
+
+    loadPortfolio();
+  </script>
+</body>
+</html>
