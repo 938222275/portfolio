@@ -4,7 +4,6 @@ from django.urls import path
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
-
 from core.views import index, ProfileAPIView, SkillListAPIView, ProjectListAPIView
 
 schema_view = get_schema_view(
@@ -18,7 +17,7 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
-    path(settings.ADMIN_URL, admin.site.urls),
+    path('admin/', admin.site.urls),
     path('', index, name='home'),
     path('api/profile/', ProfileAPIView.as_view(), name='api-profile'),
     path('api/skills/', SkillListAPIView.as_view(), name='api-skills'),
