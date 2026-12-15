@@ -1334,19 +1334,16 @@
 
         bio.textContent = profile.bio || "Python va Django bilan ishonchli backend tizimlar yarataman.";
 
-        if (bio.textContent.length > 180) {
-            bio.classList.add("collapsed");
-            bioToggle.hidden = false;
-            bioToggle.textContent = "Batafsil";
+        bio.classList.add("collapsed");
+        bioToggle.hidden = false;
+        bioToggle.textContent = "Batafsil";
 
-            bioToggle.addEventListener("click", () => {
-                bio.classList.toggle("collapsed");
+        bioToggle.addEventListener("click", () => {
+            const isCollapsed = bio.classList.toggle("collapsed");
 
-                bioToggle.textContent = bio.classList.contains("collapsed")
-                    ? "Batafsil"
-                    : "Yopish";
-            });
-        }
+            bioToggle.textContent = isCollapsed ? "Batafsil" : "Yopish";
+        });
+
         document.getElementById("focus-area").textContent = profile.focus_area || "Backend";
         document.getElementById("main-lang").textContent = profile.main_language || "Python";
         document.getElementById("current-activity").textContent =
