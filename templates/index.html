@@ -332,6 +332,23 @@
       max-width: 360px;
     }
 
+    .bio.collapsed {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .bio-toggle {
+        background: none;
+        border: none;
+        color: var(--cyan);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 6px 0;
+    }
+
     /* Social Quick Row */
     .social-row {
       display: flex;
@@ -1312,8 +1329,24 @@
         const name = profile.name || "Backend Developer";
         typeText(document.getElementById("profile-name"), name);
         document.getElementById("profile-title").textContent = profile.title || "Python Backend Developer";
-        document.getElementById("profile-bio").textContent =
-          profile.bio || "Python va Django bilan ishonchli backend tizimlar yarataman.";
+        const bio = document.getElementById("profile-bio");
+        const bioToggle = document.getElementById("bio-toggle");
+
+        bio.textContent = profile.bio || "Python va Django bilan ishonchli backend tizimlar yarataman.";
+
+        if (bio.textContent.length > 180) {
+            bio.classList.add("collapsed");
+            bioToggle.hidden = false;
+            bioToggle.textContent = "Batafsil";
+
+            bioToggle.addEventListener("click", () => {
+                bio.classList.toggle("collapsed");
+
+                bioToggle.textContent = bio.classList.contains("collapsed")
+                    ? "Batafsil"
+                    : "Yopish";
+            });
+        }
         document.getElementById("focus-area").textContent = profile.focus_area || "Backend";
         document.getElementById("main-lang").textContent = profile.main_language || "Python";
         document.getElementById("current-activity").textContent =
