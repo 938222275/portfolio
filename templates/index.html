@@ -1220,6 +1220,7 @@
           const img = document.createElement("img");
           img.src = safeUrl(project.image_url);
           img.alt = project.title;
+          img.onerror = () => { thumb.textContent = "{API}"; };
           thumb.appendChild(img);
         } else {
           thumb.textContent = "{API}";

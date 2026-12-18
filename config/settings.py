@@ -1,14 +1,32 @@
 import os
+import secrets
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-secret-key-change-me')
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+
+def get_secret_key():
+    """Kalitni muhitdan oladi; bo'lmasa bir marta yaratib, .secret_key faylida saqlaydi."""
+    key = os.environ.get('DJANGO_SECRET_KEY')
+    if key:
+        return key
+    key_file = BASE_DIR / '.secret_key'
+    try:
+        with open(key_file, 'x', encoding='utf-8') as f:
+            f.write(secrets.token_urlsafe(64))
+    except FileExistsError:
+        pass
+    return key_file.read_text(encoding='utf-8').strip()
+
+
+SECRET_KEY = get_secret_key()
+# Faqat lokal `runserver` da yoqiladi; serverda (WSGI) sukut bo'yicha o'chiq.
+DEBUG = os.environ.get('DJANGO_DEBUG', str('runserver' in sys.argv)) == 'True'
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.pythonanywhere.com']
 CSRF_TRUSTED_ORIGINS = ['https://*.pythonanywhere.com']
-ADMIN_URL = os.environ.get('DJANGO_ADMIN_URL', 'admin/')
+ADMIN_URL = os.environ.get('DJANGO_ADMIN_URL', 'admin/').strip('/') + '/'
 
 INSTALLED_APPS = [
     'django.contrib.admin',

@@ -5,5 +5,7 @@ __pycache__/
 db.sqlite3
 staticfiles/
 .env
+.secret_key
+/portfolio/
 .idea/
 *.log

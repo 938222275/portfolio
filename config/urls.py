@@ -17,7 +17,7 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),
     path('', index, name='home'),
     path('api/profile/', ProfileAPIView.as_view(), name='api-profile'),
     path('api/skills/', SkillListAPIView.as_view(), name='api-skills'),
