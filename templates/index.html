@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
@@ -14,163 +15,133 @@
   {% if seo_image %}<meta property="og:image" content="{{ seo_image }}">{% endif %}
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{{ json_ld }}</script>
-  <meta name="theme-color" content="#1d3fbb">
+  <meta name="theme-color" content="#0f1012">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #0c1b4d; --cobalt: #1d3fbb; --tile: #35c2c4; --sun: #ffc933; --brick: #ff8264; --paper: #fff;
-      --display: Unbounded, "Trebuchet MS", sans-serif;
-      --sky: #8fd6f5; --sky2: #d5f1fb; --on-sky: #0c1b4d; --ground: #f3dfb4; --road: #fff6df;
-      --wall: #fffaf0; --wall2: #ecdcbc; --wall3: #cbb48c; --glass: #274bc4; --orb: #ffc933;
-    }
-    [data-time=dusk] {
-      --sky: #ff9f7a; --sky2: #ffd9a0; --ground: #e2a57c; --road: #ffe0b5;
-      --wall: #fff0dc; --wall2: #f3c19a; --wall3: #b9776a; --glass: #ffdf6b; --orb: #fff1c4;
-    }
-    [data-time=night] {
-      --sky: #0d1c5c; --sky2: #2447b8; --on-sky: #fff; --ground: #31539f; --road: #6f8fd6;
-      --wall: #b9c8f2; --wall2: #7f97d8; --wall3: #4a62ae; --glass: #ffd95c; --orb: #f3f0dc;
-    }
+    :root { color-scheme: dark; --bg: #0f1012; --panel: #191b1f; --line: #34373d; --ink: #f3f2ef; --soft: #b2b4b9; --hot: #ff5630; }
     * { box-sizing: border-box; min-width: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 Onest, "Segoe UI", sans-serif; overflow-x: clip; }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; overflow-wrap: break-word; }
-    h2 { font-size: clamp(30px, 4.4vw, 54px); font-weight: 700; }
-    a { color: inherit; }
+    html { scroll-behavior: smooth; }
+    #projects { scroll-margin-top: 72px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.6 Archivo, "Segoe UI", Arial, sans-serif; overflow-x: clip; }
+    h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+    h1, h2, h3 { font-weight: 700; font-stretch: 112%; line-height: .95; letter-spacing: -.035em; }
+    h2 { font-size: clamp(44px, 8.4vw, 148px); }
+    a { color: inherit; text-decoration: none; }
     button, input, textarea { font: inherit; color: inherit; }
-    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
-    .band { padding: clamp(56px, 8vw, 120px) max(5vw, 16px, calc((100vw - 1240px) / 2)); }
+    :focus-visible { outline: 2px solid var(--hot); outline-offset: 4px; }
+    ::selection { background: var(--hot); color: #0f1012; }
+    .band { padding: clamp(80px, 12vw, 200px) max(4vw, 16px); }
 
-    .hero { background: linear-gradient(var(--sky), var(--sky2)); color: var(--on-sky); padding-block: 0 clamp(32px, 5vw, 64px); }
-    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; }
-    .top nav { display: flex; gap: 22px; }
-    .top a { display: grid; place-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
-    .top a:hover { text-decoration: underline; text-underline-offset: 6px; }
-    .clock { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 500; cursor: pointer; font-variant-numeric: tabular-nums; }
-    .clock i { width: 24px; height: 24px; border-radius: 50%; background: var(--orb); border: 2px solid var(--on-sky); }
-    .hero-grid { display: grid; grid-template: "intro city" auto "console city" 1fr / minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px 24px; align-items: start; }
-    .intro { grid-area: intro; padding-top: clamp(12px, 3vw, 44px); }
-    h1 { font-size: clamp(36px, 4.6vw, 68px); font-weight: 700; letter-spacing: -.02em; }
-    .role { margin-top: 18px; font-size: clamp(19px, 1.8vw, 24px); font-weight: 700; }
-    .now { margin-top: 6px; max-width: 34em; }
-    .city { grid-area: city; margin-right: -3vw; }
-    .city svg { display: block; width: 100%; height: auto; }
-    .city text { font: 700 19px Onest, sans-serif; fill: #0c1b4d; text-anchor: middle; }
-    .city .lit { animation: hop .5s; }
-    @keyframes hop { 40% { transform: translateY(-14px); } }
+    .hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: max(100svh, 600px); padding-block: 20px clamp(24px, 3.4vw, 52px); overflow: hidden; background: radial-gradient(circle at 74% 40%, #35201b, var(--bg) 52%); }
+    .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero > :not(canvas) { position: relative; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-weight: 500; }
+    .top nav { display: flex; gap: clamp(16px, 2.4vw, 40px); }
+    .top a { display: grid; place-items: center; min-height: 44px; }
+    .top a:hover, .links a:hover { color: var(--hot); }
+    .top span { font-variant-numeric: tabular-nums; }
+    h1 { font-size: clamp(52px, 13.4vw, 300px); line-height: .84; letter-spacing: -.05em; margin-left: -.04em; text-wrap: balance; }
+    .sub { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-top: clamp(24px, 3vw, 48px); }
+    .sub p { font-size: clamp(19px, 1.9vw, 30px); line-height: 1.3; font-weight: 500; }
+    .sub p + p { color: var(--soft); }
+    .cta { display: inline-grid; place-items: center; min-height: 60px; padding: 0 34px; border: 0; border-radius: 4px; background: var(--hot); color: #14100e; font-weight: 700; font-size: 18px; cursor: pointer; transition: background .2s; }
+    .cta:hover { background: #ff7a5a; }
+    .cta:disabled { opacity: .6; cursor: wait; }
 
-    .console { grid-area: console; }
-    .console > p { font-weight: 700; margin-bottom: 10px; }
-    .calls { display: flex; flex-wrap: wrap; gap: 8px; }
-    .calls button, .send { min-height: 48px; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--sun); color: #0c1b4d; font-weight: 700; cursor: pointer; transition: transform .15s; }
-    .hero .calls button { background: #1d3fbb; color: #fff; }
-    [data-time=night] .hero .calls button { background: var(--sun); color: #0c1b4d; }
-    .calls button:hover, .send:hover { transform: translateY(-3px); }
-    .calls button:disabled, .send:disabled { opacity: .6; cursor: wait; transform: none; }
-    .answer { margin-top: 14px; border-radius: 16px; background: #0a1440; color: #e6edff; overflow: hidden; }
-    .answer p { padding: 12px 18px; background: #14226a; font-weight: 500; font-variant-numeric: tabular-nums; }
-    .answer pre { margin: 0; height: 156px; padding: 14px 18px; overflow: auto; font: 14px/1.55 Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 72px); color: var(--soft); }
+    .bio p:first-child { grid-column: 1 / -1; margin-bottom: clamp(16px, 3vw, 48px); color: var(--ink); font-size: clamp(26px, 3.9vw, 70px); line-height: 1.16; letter-spacing: -.025em; font-weight: 500; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: clamp(56px, 7vw, 120px); padding-top: 28px; border-top: 1px solid var(--line); }
+    .facts dt { color: var(--soft); }
+    .facts dd { font-size: clamp(26px, 3.6vw, 62px); font-weight: 700; font-stretch: 112%; line-height: 1.15; letter-spacing: -.03em; }
 
-    .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px clamp(24px, 6vw, 96px); }
-    .avatar { display: block; width: min(220px, 50vw); aspect-ratio: 1; object-fit: cover; margin-top: 28px; border-radius: 50% 50% 16px 16px; }
-    .avatar[hidden] { display: none; }
-    .bio p { margin-bottom: 1em; max-width: 64ch; }
-    .bio p:first-child { font-size: clamp(20px, 2vw, 26px); line-height: 1.45; font-weight: 500; }
-    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; grid-column: 1 / -1; border-top: 3px solid; padding-top: 24px; }
-    .facts dt { font-size: 15px; }
-    .facts dd { margin: 0; font: 700 clamp(18px, 2.3vw, 30px)/1.2 var(--display); }
+    #projects { padding-top: 0; }
+    .job { display: block; margin-top: clamp(56px, 8vw, 140px); }
+    .shot { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--panel); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+    .job:hover img { transform: scale(1.03); }
+    .shot.word { aspect-ratio: auto; padding: clamp(48px, 9vw, 170px) 20px; background: var(--hot); color: #14100e; font-size: clamp(22px, 5.6vw, 104px); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -.045em; }
+    .meta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px clamp(24px, 5vw, 90px); margin-top: 28px; }
+    .meta h3 { font-size: clamp(36px, 5.4vw, 96px); }
+    .meta p { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; }
+    .meta p + p { margin-top: 12px; color: var(--soft); font-size: 17px; }
+    .meta b { display: inline-block; margin-top: 18px; padding-bottom: 3px; border-bottom: 2px solid var(--hot); }
 
-    .stack { padding-bottom: 40px; background: var(--cobalt); color: #fff; }
-    .stack > p { margin-top: 14px; max-width: 56ch; }
-    .floor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 12px 32px; color: var(--ink); padding-block: clamp(26px, 3.6vw, 48px); }
-    .floor:nth-child(1) { background: var(--sun); }
-    .floor:nth-child(2) { background: var(--tile); }
-    .floor:nth-child(3) { background: var(--brick); }
-    .floor:nth-child(4) { background: #d9e4ff; }
-    .floor h3 { font-size: 20px; }
-    .floor h3 + p { font-size: 16px; margin-top: 6px; }
-    .floor ul { display: flex; flex-wrap: wrap; gap: 8px clamp(18px, 2.6vw, 40px); margin: 0; padding: 0; list-style: none; font: 500 clamp(20px, 2.8vw, 36px)/1.2 var(--display); }
-    .floor li { transition: transform .2s; }
-    .floor li:hover { transform: translateY(-6px) rotate(-2deg); }
+    .light { background: #eceae5; color: #121316; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 8px 32px; padding-block: clamp(24px, 2.8vw, 48px); border-top: 1px solid #b9b6ae; }
+    #skills-list { margin-top: clamp(40px, 6vw, 100px); }
+    .row h3 { font-size: 20px; line-height: 1.4; letter-spacing: 0; }
+    .row ul { display: flex; flex-wrap: wrap; column-gap: .75em; list-style: none; font-size: clamp(26px, 4vw, 70px); font-weight: 600; font-stretch: 106%; line-height: 1.16; letter-spacing: -.035em; }
 
-    .work { display: grid; gap: 24px; margin-top: 40px; }
-    .job { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border-radius: 28px; overflow: hidden; background: #edf2ff; text-decoration: none; }
-    .job:nth-child(even) .art { order: 1; }
-    .art { display: block; width: 100%; height: 100%; min-height: 260px; max-height: 420px; transition: transform .5s; }
-    .job:hover .art { transform: scale(1.05); }
-    .job > div { position: relative; z-index: 1; padding: clamp(24px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 14px; background: #edf2ff; }
-    .job h3 { font-size: clamp(26px, 3.2vw, 42px); }
-    .job small { font-size: 15px; font-weight: 500; }
-    .job b { text-decoration: underline; text-underline-offset: 5px; }
+    .api { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px clamp(24px, 5vw, 96px); align-items: start; }
+    .api h2 { font-size: clamp(38px, 5.4vw, 96px); }
+    .api h2 + p { margin: 24px 0; max-width: 34ch; color: var(--soft); }
+    .calls { display: grid; }
+    .calls button { min-height: 60px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; font-size: 20px; font-weight: 600; cursor: pointer; transition: color .2s, padding .2s; }
+    .calls button:hover, .calls [aria-pressed=true] { color: var(--hot); padding-left: 14px; }
+    .answer { border-radius: 6px; background: var(--panel); overflow: hidden; }
+    .answer p { padding: 18px 24px; border-bottom: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .answer pre { margin: 0; height: 400px; padding: 20px 24px; overflow: auto; color: #d4d6da; font: 15px/1.65 Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-    .talk { background: var(--cobalt); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px clamp(24px, 6vw, 96px); }
-    .talk h2 + p { margin: 16px 0 24px; }
-    .links a { display: flex; justify-content: space-between; padding: 14px 0; border-top: 2px solid #6f8bea; font: 500 21px/1.4 var(--display); text-decoration: none; }
-    .links a:hover { color: var(--sun); }
-    form { position: relative; display: grid; gap: 16px; padding: clamp(20px, 3vw, 40px); border-radius: 28px; background: #fff; color: var(--ink); }
-    label { display: grid; gap: 6px; font-weight: 700; }
-    label input, textarea { width: 100%; min-height: 50px; padding: 12px 16px; border: 2px solid #7f93cf; border-radius: 12px; background: #fff; font-weight: 400; }
-    label input:focus, textarea:focus { border-color: var(--cobalt); }
+    .talk { background: var(--hot); color: #14100e; }
+    .talk > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px clamp(24px, 6vw, 120px); margin-top: clamp(40px, 6vw, 100px); }
+    .talk p { font-size: 21px; line-height: 1.45; }
+    .talk :focus-visible { outline-color: #14100e; }
+    .links { display: grid; margin-top: 24px; }
+    .links a { padding: 14px 0; border-top: 1px solid #14100e; font-size: 24px; font-weight: 700; }
+    .links a:hover { color: #fff; }
+    form { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+    label { display: block; font-weight: 600; }
+    label:nth-of-type(3) { grid-column: 1 / -1; }
+    input, textarea { display: block; width: 100%; min-height: 56px; padding: 10px 0; border: 0; border-bottom: 2px solid #14100e; border-radius: 0; background: none; font-size: 22px; font-weight: 500; }
+    ::placeholder { color: #14100e; opacity: .6; }
     textarea { min-height: 130px; resize: vertical; }
+    form .cta { justify-self: start; background: #14100e; color: #fff; }
+    form .cta:hover { background: #34251f; }
     .hp-field { position: absolute; left: -9999px; }
-    .form-status { font-weight: 700; }
-    .form-status:empty { display: none; }
-    .ok { color: #0b6b45; }
-    .error { color: #b3261e; }
-    footer { background: var(--cobalt); color: #fff; padding: 0 max(5vw, 16px, calc((100vw - 1240px) / 2)) 32px; }
+    .form-status { align-self: center; font-weight: 700; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px max(4vw, 16px); color: var(--soft); }
 
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        h2, .job, .row, .facts, .bio p { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+        @keyframes rise { from { opacity: .15; transform: translateY(56px); } }
+      }
+    }
     @media (max-width: 860px) {
-      .hero-grid { grid-template: "intro" "city" "console" / minmax(0, 1fr); gap: 20px; }
-      .city { margin: 0 -10px; }
-      .city text { font-size: 25px; }
-      .about, .talk, .job, .floor { grid-template-columns: minmax(0, 1fr); }
+      .bio, .meta, .row, .api, .talk > div { grid-template-columns: minmax(0, 1fr); }
       .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .job:nth-child(even) .art { order: 0; }
-      .art { min-height: 0; height: 230px; }
+      .bio { gap: 20px; }
+      .shot { aspect-ratio: 4 / 3; }
+      .answer pre { height: 300px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, html { animation: none !important; transition: none !important; scroll-behavior: auto; }
+    @media (max-width: 520px) {
+      .top span { display: none; }
+      .top nav { width: 100%; justify-content: space-between; }
+      form { grid-template-columns: minmax(0, 1fr); }
     }
+    @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <header class="hero band" id="home">
+    <canvas id="scene" aria-hidden="true"></canvas>
     <div class="top">
-      <button class="clock" id="clock" type="button" title="Kun vaqtini almashtirish"><i></i><span id="clock-text">Toshkent</span></button>
-      <nav aria-label="Asosiy menyu"><a href="#skills">Stek</a><a href="#projects">Loyihalar</a><a href="#contacts">Aloqa</a></nav>
+      <span id="clock"></span>
+      <nav aria-label="Asosiy menyu"><a href="#projects">Loyihalar</a><a href="#skills">Stek</a><a href="#api">API</a><a href="#contacts">Aloqa</a></nav>
     </div>
-    <div class="hero-grid">
-      <div class="intro">
-        <h1>{{ profile_name|default:"Backend Developer" }}</h1>
-        <p class="role">{{ profile_title }}</p>
-        <p class="now" id="current-activity"></p>
-      </div>
-      <div class="city">
-        <svg id="city" viewBox="0 0 760 640" role="img" aria-label="So‘rov Nginx, Django va PostgreSQL binolari orasida yuradigan izometrik shahar"></svg>
-      </div>
-      <div class="console">
-        <p>Backend’imga haqiqiy so‘rov yuboring</p>
-        <div class="calls" id="calls">
-          <button type="button" data-api="profile">Profil</button>
-          <button type="button" data-api="skills">Ko‘nikmalar</button>
-          <button type="button" data-api="projects">Loyihalar</button>
-        </div>
-        <div class="answer">
-          <p id="answer-status" role="status">Tugmani bosing va sariq paketni kuzating</p>
-          <pre id="answer-body" tabindex="0" aria-label="API javobi">Javob shu yerda JSON ko‘rinishida chiqadi.
-Vaqt va hajm haqiqiy, shahar esa ramziy sxema.</pre>
-        </div>
+    <div>
+      <h1>{{ profile_name|default:"Backend Developer" }}</h1>
+      <div class="sub">
+        <div><p>{{ profile_title }}</p><p id="current-activity"></p></div>
+        <a class="cta" href="#contacts">Bog‘lanish</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="band about" id="about">
-      <div><h2>Men haqimda</h2><img class="avatar" id="avatar" alt="" hidden></div>
+    <section class="band" id="about" aria-label="Men haqimda">
       <div class="bio">{{ profile_bio|default:"Python va Django bilan ishonchli backend tizimlar yarataman."|linebreaks }}</div>
       <dl class="facts">
         <div><dt>Tajriba, yil</dt><dd id="stat-exp">1+</dd></div>
@@ -180,40 +151,54 @@ Vaqt va hajm haqiqiy, shahar esa ramziy sxema.</pre>
       </dl>
     </section>
 
-    <section id="skills">
-      <div class="band stack">
-        <h2>So‘rov shu qavatlardan o‘tadi</h2>
-        <p>Texnologiyalarim backend ichidagi vazifasiga ko‘ra joylashgan.</p>
-      </div>
+    <section class="band" id="projects">
+      <h2>Loyihalar</h2>
+      <div id="projects-list"></div>
+    </section>
+
+    <section class="band light" id="skills">
+      <h2>Texnologiyalar</h2>
       <div id="skills-list"></div>
     </section>
 
-    <section class="band" id="projects">
-      <h2>Loyihalarim</h2>
-      <div class="work" id="projects-list"></div>
+    <section class="band api" id="api">
+      <div>
+        <h2>API’ni sinab ko‘ring</h2>
+        <p>Bu sayt o‘zim yozgan API’da ishlaydi. So‘rovni tanlang, server haqiqiy javob qaytaradi.</p>
+        <div class="calls" id="calls">
+          <button type="button" data-api="profile" aria-pressed="false">GET /api/profile/</button>
+          <button type="button" data-api="skills" aria-pressed="false">GET /api/skills/</button>
+          <button type="button" data-api="projects" aria-pressed="false">GET /api/projects/</button>
+        </div>
+      </div>
+      <div class="answer">
+        <p id="answer-status" role="status">So‘rov kutilmoqda</p>
+        <pre id="answer-body" tabindex="0" aria-label="API javobi"></pre>
+      </div>
     </section>
 
     <section class="band talk" id="contacts">
+      <h2>Birga ishlaymizmi?</h2>
       <div>
-        <h2>Keling, birga quramiz</h2>
-        <p>Savol yoki hamkorlik uchun yozing.</p>
-        <div class="links" id="contacts-list"></div>
+        <div>
+          <p>Loyiha, ish taklifi yoki savol bo‘lsa, yozing.</p>
+          <div class="links" id="contacts-list"></div>
+        </div>
+        <form id="contact-form">
+          <label>Ismingiz<input type="text" id="f-name" name="name" maxlength="100" autocomplete="name" required></label>
+          <label>Email, telefon yoki Telegram<input type="text" id="f-contact" name="contact" maxlength="150" placeholder="@username" required></label>
+          <label>Xabar<textarea id="f-message" name="message" maxlength="2000" required></textarea></label>
+          <div class="hp-field" aria-hidden="true"><input type="text" name="hp_field" tabindex="-1" autocomplete="off"></div>
+          <button class="cta" type="submit">Yuborish</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
       </div>
-      <form id="contact-form">
-        <label>Ismingiz<input type="text" id="f-name" name="name" maxlength="100" autocomplete="name" required></label>
-        <label>Email, telefon yoki Telegram<input type="text" id="f-contact" name="contact" maxlength="150" placeholder="@username" required></label>
-        <label>Xabar<textarea id="f-message" name="message" maxlength="2000" required></textarea></label>
-        <div class="hp-field" aria-hidden="true"><input type="text" name="hp_field" tabindex="-1" autocomplete="off"></div>
-        <button class="send" type="submit">Yuborish</button>
-        <p class="form-status" id="form-status" role="status"></p>
-      </form>
     </section>
   </main>
-  <footer>{{ profile_name }} · Django va DRF bilan qurilgan</footer>
+  <footer><span>{{ profile_name }}</span><a href="#home">Yuqoriga ↑</a></footer>
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const svgNs = "http://www.w3.org/2000/svg";
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const safeUrl = (url) => (/^(https?:|mailto:)/i.test((url || "").trim()) ? url.trim() : "#");
     // Admin paneldagi matn chetida qolib ketgan qo'shtirnoq va vergullarni ko'rsatmaymiz.
@@ -234,214 +219,226 @@ Vaqt va hajm haqiqiy, shahar esa ramziy sxema.</pre>
       return a;
     };
 
-    /* ---- Shahar vaqti ---- */
-    const times = ["day", "dusk", "night"];
-    const tashkentTime = () => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit" }).format(new Date());
-    const hour = Number(tashkentTime().slice(0, 2));
-    let time = hour >= 7 && hour < 17 ? 0 : hour >= 17 && hour < 20 ? 1 : 2;
     const showTime = () => {
-      document.documentElement.dataset.time = times[time];
-      $("clock-text").textContent = `Toshkent ${tashkentTime()}`;
+      $("clock").textContent = `Toshkent, ${new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit" }).format(new Date())}`;
     };
-    $("clock").addEventListener("click", () => { time = (time + 1) % 3; showTime(); });
-    setInterval(showTime, 20000);
     showTime();
+    setInterval(showTime, 20000);
 
-    /* ---- Izometrik shahar ---- */
-    const U = 34;
-    const P = (x, y, z = 0) => [380 + (x - y) * 0.866 * U, 196 + (x + y) * 0.5 * U - z * U];
-    const poly = (points, fill) => `<polygon points="${points.map((p) => p.map((n) => n.toFixed(1)).join()).join(" ")}" fill="${fill}"/>`;
-    const box = (x, y, z, w, d, h, c = ["var(--wall)", "var(--wall2)", "var(--wall3)"]) =>
-      poly([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], c[1]) +
-      poly([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], c[2]) +
-      poly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], c[0]);
-    const arch = (w, h) => `M0 0V${h * 0.6}Q0 ${h * 0.86} ${w / 2} ${h}Q${w} ${h * 0.86} ${w} ${h * 0.6}V0Z`;
-    // Devorga yopishgan shakl: "l" chap devor, "r" o'ng devor.
-    const onWall = (side, x, y, z, d, fill) => {
-      const [px, py] = P(x, y, z);
-      return `<path transform="matrix(${0.866 * U} ${(side === "l" ? 0.5 : -0.5) * U} 0 ${-U} ${px} ${py})" d="${d}" fill="${fill}"/>`;
-    };
-    const drum = (x, y, z, r, h, light, dark, cap = "var(--wall)") => {
-      const [a, b] = P(x, y, z), rx = r * 1.22 * U, ry = rx * 0.577, t = b - h * U;
-      return `<path d="M${a - rx} ${t}V${b}A${rx} ${ry} 0 0 0 ${a + rx} ${b}V${t}Z" fill="${light}"/>
-        <path d="M${a + rx * 0.25} ${t}V${b + ry * 0.97}A${rx} ${ry} 0 0 0 ${a + rx} ${b}V${t}Z" fill="${dark}"/>
-        <ellipse cx="${a}" cy="${t}" rx="${rx}" ry="${ry}" fill="${cap}"/>`;
-    };
-    const dome = (x, y, z, r) => {
-      const [a, b] = P(x, y, z), w = r * 1.12 * U, h = w * 1.75;
-      const right = `C${a + w * 0.55} ${b - h * 0.72} ${a + w * 1.25} ${b - h * 0.42} ${a + w} ${b}`;
-      return `<path d="M${a - w} ${b}C${a - w * 1.25} ${b - h * 0.42} ${a - w * 0.55} ${b - h * 0.72} ${a} ${b - h}${right}A${w} ${w * 0.5} 0 0 1 ${a - w} ${b}Z" fill="#35c2c4"/>
-        <path d="M${a} ${b - h}${right}A${w} ${w * 0.5} 0 0 1 ${a + w * 0.3} ${b + w * 0.47}Q${a + w * 0.8} ${b - h * 0.45} ${a} ${b - h}Z" fill="#168a9c"/>
-        <path d="M${a - w * 0.62} ${b - h * 0.1}Q${a - w * 0.86} ${b - h * 0.4} ${a - w * 0.3} ${b - h * 0.68}" fill="none" stroke="#b5f3ee" stroke-width="${w * 0.1}" stroke-linecap="round"/>
-        <path d="M${a} ${b - h + 3}v-14" stroke="#ffc933" stroke-width="4" stroke-linecap="round"/><circle cx="${a}" cy="${b - h - 13}" r="5" fill="#ffc933"/>`;
-    };
-    const tower = (x, y, h) =>
-      drum(x, y, 0, 0.32, h, "var(--wall2)", "var(--wall3)") + drum(x, y, h * 0.62, 0.34, 0.3, "#35c2c4", "#168a9c", "none") + dome(x, y, h, 0.3);
-    const tree = (x, y, s = 1) => {
-      const [a, b] = P(x, y);
-      const right = `M${a} ${b - 72 * s}C${a + 24 * s} ${b - 40 * s} ${a + 17 * s} ${b - 10 * s} ${a} ${b - 10 * s}`;
-      return `<ellipse cx="${a + 9 * s}" cy="${b + 2}" rx="${19 * s}" ry="${8 * s}" fill="#0c1b4d" opacity=".16"/>
-        <path d="M${a} ${b}v${-18 * s}" stroke="#7a5138" stroke-width="5"/>
-        <path d="${right}S${a - 24 * s} ${b - 40 * s} ${a} ${b - 72 * s}" fill="#2f9e6b"/>
-        <path d="${right}Q${a + 11 * s} ${b - 38 * s} ${a} ${b - 72 * s}" fill="#1d7553"/>`;
-    };
-    const tag = (x, y, z, text) => {
-      const [a, b] = P(x, y, z), w = text.length * 13 + 34;
-      return `<path d="M${a - 8} ${b + 16}h16l-8 11z" fill="#fff"/><rect x="${a - w / 2}" y="${b - 18}" width="${w}" height="36" rx="18" fill="#fff"/><text x="${a}" y="${b + 7}">${text}</text>`;
-    };
-    const road = (...points) => `<polyline points="${points.map((p) => P(...p).join()).join(" ")}" fill="none" stroke="var(--road)" stroke-width="32" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const windows = (side, x, y, z, count, step, w, h) =>
-      Array.from({ length: count }, (_, i) =>
-        onWall(side, side === "l" ? x + i * step : x, side === "l" ? y : y - i * step, z, arch(w, h), "var(--glass)")).join("");
-    const shade = (x, y, w, d) => `<g opacity=".16">${poly([P(x, y), P(x + w, y), P(x + w, y + d), P(x, y + d)], "#0c1b4d")}</g>`;
-    const blue = ["#5f86f2", "#2c50c4", "#a9c0ff"];
-
-    $("city").innerHTML = `
-      <circle cx="660" cy="84" r="46" fill="var(--orb)"/>
-      ${box(0, 0, -0.7, 12, 12, 0.7, ["var(--ground)", "#1d3fbb", "#142c8a"])}
-      ${road([6, 11.6], [6, 6.7])}${road([2, 5.4], [2, 6.7], [10, 6.7], [10, 5])}
-      ${tree(1, 1.2)}${tree(2.4, 0.9, 0.8)}${tree(10.8, 1, 0.9)}
-      <g id="b-django">${shade(4.4, 1, 5, 4.4)}
-        ${tower(3.5, 1, 4.6)}
-        ${box(4, 1.2, 0, 4.2, 3.8, 2.5)}
-        ${windows("r", 8.2, 4.7, 0.5, 3, 1.15, 0.8, 1.5)}
-        ${drum(6.1, 3, 2.5, 1.05, 0.65, "var(--wall2)", "var(--wall3)")}${dome(6.1, 3, 3.15, 1.02)}
-        ${box(4.7, 4.7, 0, 2.6, 0.5, 3.1)}
-        ${onWall("l", 4.9, 5.2, 0, "M0 0V2.9H2.2V0Z", "#1d3fbb")}${onWall("l", 5.15, 5.2, 0, arch(1.7, 2.5), "#35c2c4")}${onWall("l", 5.5, 5.2, 0, arch(1, 1.7), "var(--glass)")}
-        ${tower(8.5, 5.2, 4)}
-      </g>
-      <g id="b-redis">${shade(1.2, 3.4, 2, 2)}${box(0.9, 3.2, 0, 2, 1.9, 1.5, ["#ff9d84", "#ee6a4c", "#b94632"])}${windows("l", 1.1, 5.1, 0.35, 2, 0.95, 0.65, 0.85)}${windows("r", 2.9, 4.85, 0.35, 2, 0.85, 0.6, 0.85)}</g>
-      <g id="b-pg">${[0, 0.9, 1.8].map((z) => drum(10.2, 3.6, z, 1.15, 0.8, ...blue)).join("")}${dome(10.2, 3.6, 2.6, 0.85)}</g>
-      ${tree(1.2, 8.6)}${tree(2.6, 10, 0.9)}${tree(10.6, 8.6)}${tree(9.6, 10.4, 0.85)}
-      <g id="b-nginx">${box(4.5, 8.7, 0, 0.8, 0.9, 1.7)}${box(6.7, 8.7, 0, 0.8, 0.9, 1.7)}${box(4.5, 8.7, 1.7, 3, 0.9, 0.6, ["#ffe08a", "#ffc933", "#d99a12"])}</g>
-      <g id="traffic"></g>
-      ${tag(6.1, 3, 6.4, "Django")}${tag(1.9, 4.1, 2.9, "Redis")}${tag(10.2, 3.6, 5.2, "PostgreSQL")}${tag(6, 9.2, 3.3, "Nginx")}${tag(6, 11.6, -0.7, "Siz")}`;
-
-    // Paket yo'li: mehmon -> Nginx -> Django -> PostgreSQL va orqaga.
-    const route = [[6, 11.4], [6, 9.2], [6, 6.7], [6, 5.3], [6, 6.7], [10, 6.7], [10, 5], [10, 6.7], [6, 6.7], [6, 5.3], [6, 6.7], [6, 9.2], [6, 11.4]];
-    const stops = { 1: "b-nginx", 3: "b-django", 6: "b-pg", 9: "b-django", 11: "b-nginx" };
-    const packet = (color, radius) => {
-      const dot = document.createElementNS(svgNs, "circle");
-      Object.entries({ r: radius, fill: color, stroke: "#0c1b4d", "stroke-width": 3 }).forEach(([k, v]) => dot.setAttribute(k, v));
-      $("traffic").append(dot);
-      return dot;
-    };
-    const place = (dot, points, at) => {
-      const i = Math.min(points.length - 2, Math.floor(at)), k = Math.min(1, at - i);
-      const a = P(...points[i]), b = P(...points[i + 1]);
-      dot.setAttribute("cx", a[0] + (b[0] - a[0]) * k);
-      dot.setAttribute("cy", a[1] + (b[1] - a[1]) * k - 10);
-    };
-    const hop = (id) => {
-      const el = $(id);
-      el.classList.remove("lit");
-      el.getBoundingClientRect();
-      el.classList.add("lit");
-    };
-    const travel = () => new Promise((done) => {
-      if (calm) { done(); return; }
-      const dot = packet("#ffc933", 13), start = performance.now();
-      let last = 0;
-      const step = (now) => {
-        const at = Math.max(0, (now - start) / 190);
-        if (at >= route.length - 1) { dot.remove(); done(); return; }
-        if (Math.floor(at) !== last) {
-          last = Math.floor(at);
-          if (stops[last]) hop(stops[last]);
+    /* ---- Bosh sahifadagi 3D server (WebGL bo'lmasa, oddiy gradient fon qoladi) ---- */
+    const fragment = `
+      precision highp float;
+      uniform vec2 size; uniform vec2 mouse; uniform float t;
+      const float GAP = .5;
+      mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+      vec3 cell(vec3 p) {
+        float i = clamp(floor(p.y / GAP + .5), -2., 2.);
+        p.y -= i * GAP;
+        p.xz *= rot(.55 + t * .12 + i * .16 * sin(t * .22 + .9));
+        return p;
+      }
+      float map(vec3 p) {
+        vec3 q = abs(cell(p)) - vec3(1.3, .15, .9);
+        return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - .035;
+      }
+      vec3 normal(vec3 p) {
+        vec2 e = vec2(.0015, 0.);
+        return normalize(vec3(map(p + e.xyy) - map(p - e.xyy), map(p + e.yxy) - map(p - e.yxy), map(p + e.yyx) - map(p - e.yyx)));
+      }
+      vec3 studio(vec3 d) {
+        vec3 c = mix(vec3(.006, .007, .009), vec3(.06, .065, .08), smoothstep(-.4, 1., d.y));
+        c += vec3(1., .2, .07) * 2.4 * smoothstep(.72, 1., dot(d, normalize(vec3(.95, .1, .35))));
+        c += vec3(.8, .88, 1.) * .9 * smoothstep(.6, .98, dot(d, normalize(vec3(-.55, .55, -.75))));
+        c += vec3(.7, .8, 1.) * .35 * smoothstep(.75, 1., dot(d, normalize(vec3(-.9, .1, .5))));
+        return c;
+      }
+      float march(vec3 o, vec3 d, float far) {
+        float s = 0.;
+        for (int i = 0; i < 70; i++) {
+          float h = map(o + d * s);
+          if (h < .002) return s;
+          s += min(h * .75, .4);
+          if (s > far) break;
         }
-        place(dot, route, at);
-        requestAnimationFrame(step);
+        return -1.;
+      }
+      vec3 metal(vec3 p, vec3 d) {
+        vec3 n = normal(p), q = cell(p);
+        float fres = pow(1. - max(dot(n, -d), 0.), 4.);
+        vec3 c = studio(normalize(reflect(d, n) + p * vec3(.34, .3, .34))) * mix(.42, 1., fres);
+        c += vec3(1., .3, .14) * .1 * max(dot(n, normalize(vec3(.9, .3, .4))), 0.);
+        c += vec3(.6, .7, .9) * .035 * max(n.y, 0.);
+        float side = step(.86, abs(q.z)) * step(abs(q.y), .11);
+        float vent = smoothstep(.3, .1, abs(fract(q.x * 9.) - .5)) * step(abs(q.x + .3), .778) * step(abs(q.y), .085);
+        c *= 1. - .82 * side * vent;
+        float led = smoothstep(.024, .012, length(vec2(abs(q.x - .92) - .07, q.y)));
+        c += side * led * vec3(1., .38, .2) * 1.6;
+        return c * smoothstep(-.12, .1, map(p + n * .12) + .02);
+      }
+      void main() {
+        vec2 uv = (gl_FragCoord.xy * 2. - size) / size.y;
+        float wide = size.x / size.y;
+        uv -= wide > 1. ? vec2(wide * .42, .2) : vec2(.02, .3);
+        float zoom = wide > 1. ? 2.05 : 1.45;
+        vec3 o = vec3(mouse.x * .5, 1.75 + mouse.y * .35, 6.2);
+        vec3 f = normalize(-o), r = normalize(cross(f, vec3(0., 1., 0.))), u = cross(r, f);
+        vec3 d = normalize(uv.x * r + uv.y * u + zoom * f);
+        vec3 c = vec3(.0048, .0052, .0062) + vec3(.13, .03, .013) * exp(-1.5 * length(uv - vec2(.5, .1)));
+        float s = dot(cross(o, d), cross(o, d)) < 4.6 ? march(o, d, 11.) : -1.;
+        if (s > 0.) {
+          c = metal(o + d * s, d);
+        } else if (d.y < 0.) {
+          float g = (-1.42 - o.y) / d.y;
+          vec3 p = o + d * g;
+          float near = smoothstep(4.2, .8, length(p.xz));
+          if (near > 0.) {
+            c *= mix(1., .5, near);
+            vec3 b = reflect(d, vec3(0., 1., 0.));
+            float k = march(p, b, 5.);
+            if (k > 0.) c += metal(p + b * k, b) * .3 * near * exp(-k * .7);
+          }
+        }
+        c = c / (1. + c * .55);
+        c = pow(c, vec3(.4545));
+        c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 90.;
+        gl_FragColor = vec4(c, 1.);
+      }`;
+    const startScene = () => {
+      const canvas = $("scene"), gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
+      if (!gl) { canvas.remove(); return; }
+      const program = gl.createProgram();
+      [[gl.VERTEX_SHADER, "attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }"], [gl.FRAGMENT_SHADER, fragment]].forEach(([type, source]) => {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+      });
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(program));
+        canvas.remove();
+        return;
+      }
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.bindAttribLocation(program, 0, "p");
+      gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
+      const at = (name) => gl.getUniformLocation(program, name);
+      const uSize = at("size"), uMouse = at("mouse"), uTime = at("t");
+      let budget = 1100000, visible = true, last = 0, slow = 0, clock = 0, frame = 0;
+      const aim = [0, 0], eye = [0, 0];
+      const resize = () => {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        const k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(budget / (w * h)));
+        canvas.width = Math.round(w * k);
+        canvas.height = Math.round(h * k);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uSize, canvas.width, canvas.height);
       };
-      requestAnimationFrame(step);
-    });
-    if (!calm) {
-      const loop = [[2, 5.6], [2, 6.7], [6, 6.7], [10, 6.7], [10, 5.2], [10, 6.7], [6, 6.7], [2, 6.7], [2, 5.6]];
-      const dots = [packet("#fff", 7), packet("#ff8264", 7), packet("#35c2c4", 7)];
-      const drift = (now) => {
-        dots.forEach((dot, i) => place(dot, loop, (now / 1100 + i * 2.7) % (loop.length - 1)));
-        requestAnimationFrame(drift);
+      const draw = () => {
+        gl.uniform2f(uMouse, eye[0], eye[1]);
+        gl.uniform1f(uTime, clock);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
-      requestAnimationFrame(drift);
-    }
+      const tick = (now) => {
+        const gap = now - last;
+        last = now;
+        // Kuchsiz qurilmada tiniqlik kamayadi, shunda sahifa qotmaydi.
+        slow = gap > 30 && gap < 400 ? slow + 1 : Math.max(0, slow - 1);
+        if (slow > 20 && budget > 200000) { budget *= 0.6; slow = 0; resize(); }
+        clock += Math.min(gap, 50) / 1000;
+        [0, 1].forEach((i) => { eye[i] += (aim[i] - eye[i]) * 0.04; });
+        draw();
+        frame = visible ? requestAnimationFrame(tick) : 0;
+      };
+      resize();
+      draw();
+      new ResizeObserver(() => { resize(); draw(); }).observe(canvas);
+      if (calm) return;
+      addEventListener("pointermove", (e) => {
+        aim[0] = (e.clientX / innerWidth) * 2 - 1;
+        aim[1] = 1 - (e.clientY / innerHeight) * 2;
+      });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+      }).observe(canvas);
+    };
+    startScene();
 
-    $("calls").addEventListener("click", async (event) => {
-      const button = event.target.closest("button");
-      if (!button) return;
+    /* ---- API sinovi ---- */
+    const ask = async (button) => {
       const buttons = $("calls").querySelectorAll("button"), path = `/api/${button.dataset.api}/`;
       const status = $("answer-status"), body = $("answer-body");
-      buttons.forEach((b) => { b.disabled = true; });
-      status.textContent = `GET ${path} yuborildi...`;
+      buttons.forEach((b) => { b.disabled = true; b.setAttribute("aria-pressed", b === button); });
+      status.textContent = "Yuborildi...";
       const start = performance.now();
-      const ask = fetch(path, { cache: "no-store" })
-        .then(async (res) => ({ code: res.status, text: await res.text(), ms: Math.round(performance.now() - start) }))
-        .catch(() => null);
-      const [reply] = await Promise.all([ask, travel()]);
-      if (!reply) {
-        status.textContent = "Javob kelmadi. Internetni tekshirib, qayta urinib ko‘ring.";
-      } else if (reply.code === 429) {
-        status.textContent = "429: so‘rovlar ko‘payib ketdi. Bir daqiqadan keyin urinib ko‘ring.";
-      } else {
-        const size = (new Blob([reply.text]).size / 1024).toFixed(1);
-        status.textContent = `GET ${path} → ${reply.code}, ${reply.ms} ms, ${size} KB`;
-        try {
-          body.textContent = JSON.stringify(JSON.parse(reply.text), null, 2);
-        } catch {
-          body.textContent = "Javob JSON emas.";
+      try {
+        const res = await fetch(path, { cache: "no-store" }), text = await res.text();
+        const ms = Math.round(performance.now() - start);
+        if (res.status === 429) {
+          status.textContent = "429: so‘rovlar ko‘payib ketdi. Bir daqiqadan keyin urinib ko‘ring.";
+        } else {
+          status.textContent = `${res.status} ${res.ok ? "OK" : ""}, ${ms} ms, ${(new Blob([text]).size / 1024).toFixed(1)} KB`;
+          body.textContent = JSON.stringify(JSON.parse(text), null, 2);
+          body.scrollTop = 0;
         }
-        body.scrollTop = 0;
+      } catch {
+        status.textContent = "Javob kelmadi. Qayta urinib ko‘ring.";
       }
       buttons.forEach((b) => { b.disabled = false; });
+    };
+    $("calls").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (button) ask(button);
     });
 
     /* ---- Ma'lumotlar ---- */
-    const floors = [
-      ["Kirish", "So‘rovni qabul qiladi va serverni ushlab turadi", /nginx|gunicorn|docker|linux|server|deploy/i],
-      ["Mantiq", "Qoidalarni bajaradi va javob tayyorlaydi", /python|django|drf|rest|aiogram|celery|fastapi/i],
-      ["Ma’lumot", "Saqlaydi va tez topib beradi", /sql|redis|mongo/i],
-      ["Asboblar", "Yozish, sinash va hujjatlash uchun", /(?:)/],
+    const groups = [
+      ["Backend", /python|django|drf|rest|aiogram|celery|fastapi/i],
+      ["Ma’lumotlar bazasi", /sql|redis|mongo/i],
+      ["Server", /nginx|gunicorn|docker|linux|server|deploy/i],
+      ["Asboblar", /(?:)/],
     ];
     const renderSkills = (skills) => {
-      const groups = floors.map(() => []);
-      new Set(skills.map((s) => clean(s.name))).forEach((name) => groups[floors.findIndex((f) => f[2].test(name))].push(name));
-      $("skills-list").replaceChildren(...floors.flatMap(([title, note], i) => {
-        if (!groups[i].length) return [];
-        const row = make("div", "", "band floor"), head = make("div"), list = make("ul");
-        head.append(make("h3", title), make("p", note));
-        list.append(...groups[i].map((name) => make("li", name)));
-        row.append(head, list);
+      const names = groups.map(() => []);
+      new Set(skills.map((s) => clean(s.name))).forEach((name) => names[groups.findIndex((g) => g[1].test(name))].push(name));
+      $("skills-list").replaceChildren(...groups.flatMap(([title], i) => {
+        if (!names[i].length) return [];
+        const row = make("div", "", "row"), list = make("ul");
+        list.append(...names[i].map((name) => make("li", name)));
+        row.append(make("h3", title), list);
         return [row];
       }));
     };
 
-    const art = {
-      gas: `<rect width="600" height="420" fill="#ffc933"/><path d="M0 370h600" stroke="#d99a12" stroke-width="34"/><circle cx="300" cy="215" r="160" fill="#fff"/><path d="M300 55a160 160 0 0 1 0 320z" fill="#fff0c2"/><path d="M200 305A134 134 0 1 1 400 305" fill="none" stroke="#1d3fbb" stroke-width="16" stroke-linecap="round" stroke-dasharray="4 30"/><path d="M300 122c14 48 62 66 62 122a62 62 0 0 1-124 0c0-30 18-42 26-64 14 10 18 20 20 32 16-24 22-54 16-90z" fill="#1d3fbb"/><path d="M302 212c4 24 28 32 28 58a30 30 0 0 1-60 0c0-24 26-34 32-58z" fill="#35c2c4"/>`,
-      bot: `<rect width="600" height="420" fill="#35c2c4"/><path d="M90 70h290a34 34 0 0 1 34 34v96a34 34 0 0 1-34 34H150l-50 42v-46a34 34 0 0 1-34-34v-92a34 34 0 0 1 24-34z" fill="#fff"/><path d="M122 118h200M122 154h70" stroke="#a5dfe0" stroke-width="16" stroke-linecap="round"/><path d="M250 190h250a34 34 0 0 1 34 34v110a34 34 0 0 1-20 31v41l-48-38H250a34 34 0 0 1-34-34V224a34 34 0 0 1 34-34z" fill="#1d3fbb"/><path d="M306 276h140v58H306z" fill="#ff8264"/><path d="M296 252h160v28H296z" fill="#ffa38c"/><path d="M366 252h20v82h-20z" fill="#ffc933"/><path d="M376 250c-52-4-46-42-22-34 14 4 20 18 22 34 2-16 8-30 22-34 24-8 30 30-22 34z" fill="none" stroke="#ffc933" stroke-width="9"/>`,
-      web: `<rect width="600" height="420" fill="#ff8264"/><rect x="84" y="78" width="460" height="310" rx="22" fill="#b94632"/><rect x="68" y="62" width="460" height="310" rx="22" fill="#fff"/><path d="M68 106V84a22 22 0 0 1 22-22h416a22 22 0 0 1 22 22v22z" fill="#1d3fbb"/><circle cx="96" cy="84" r="7" fill="#ffc933"/><circle cx="120" cy="84" r="7" fill="#35c2c4"/><path d="M104 158h150M104 194h110" stroke="#1d3fbb" stroke-width="20" stroke-linecap="round"/><rect x="94" y="234" width="112" height="38" rx="19" fill="#ffc933"/><path d="M300 372V270h180v102z" fill="#ecdcbc"/><path d="M322 270c-22-62 40-76 68-124 28 48 90 62 68 124z" fill="#35c2c4"/><path d="M390 146c28 48 90 62 68 124h-34c14-50-10-84-34-124z" fill="#168a9c"/><path d="M362 372v-46q0-22 28-32 28 10 28 32v46z" fill="#1d3fbb"/>`,
+    // Admin panelda rasm berilmagan loyihalar uchun tayyor skrinshotlar.
+    const shots = {
+      "ugaz.uz": "{% static 'core/ugaz.jpg' %}",
+      "islomkeldibekov.pythonanywhere.com": "{% static 'core/portfolio.jpg' %}",
     };
     const renderProjects = (projects) => {
       $("projects-list").replaceChildren(...projects.map((project) => {
-        const title = clean(project.title), card = link(project.url, "job"), body = make("div");
-        const kind = /bot/i.test(title) ? "bot" : /gaz|gas/i.test(title) ? "gas" : "web";
-        const picture = document.createElementNS(svgNs, "svg");
-        Object.entries({ viewBox: "0 0 600 420", preserveAspectRatio: "xMidYMid slice", class: "art", "aria-hidden": "true" })
-          .forEach(([k, v]) => picture.setAttribute(k, v));
-        picture.innerHTML = art[kind];
-        body.append(
-          make("h3", title),
-          make("p", clean(project.description)),
-          make("small", clean(project.tech_stack)),
-          make("b", kind === "bot" ? "Botni ochish" : "Loyihani ochish"),
-        );
-        card.append(picture, body);
-        // Admin panelda haqiqiy rasm berilgan bo'lsa, chizma o'rniga u chiqadi.
-        if (project.image_url) {
-          const img = new Image();
-          img.className = "art";
-          img.style.objectFit = "cover";
-          img.alt = title;
-          img.onload = () => picture.replaceWith(img);
-          img.src = safeUrl(project.image_url);
-        }
+        const title = clean(project.title), card = link(project.url, "job");
+        const url = safeUrl(project.url), host = url.startsWith("http") ? new URL(url).hostname : "";
+        const isTelegram = host === "t.me";
+        const shot = make("div", "", "shot"), meta = make("div", "", "meta"), text = make("div");
+        const showWord = () => {
+          shot.classList.add("word");
+          shot.textContent = isTelegram ? `@${new URL(url).pathname.slice(1)}` : title;
+        };
+        const sources = [project.image_url && safeUrl(project.image_url), shots[host]].filter(Boolean);
+        const img = new Image();
+        img.alt = `${title} ko‘rinishi`;
+        const next = () => { if (sources.length) img.src = sources.shift(); else showWord(); };
+        img.onerror = next;
+        img.onload = () => shot.replaceChildren(img);
+        next();
+        text.append(make("p", clean(project.description)), make("p", clean(project.tech_stack)), make("b", isTelegram ? "Botni ochish" : "Saytni ochish"));
+        meta.append(make("h3", title), text);
+        card.append(shot, meta);
         return card;
       }));
       if (!projects.length) $("projects-list").append(make("p", "Loyihalar tez orada qo‘shiladi."));
@@ -458,16 +455,13 @@ Vaqt va hajm haqiqiy, shahar esa ramziy sxema.</pre>
       $("focus-area").textContent = profile.focus_area || "Backend";
       $("main-lang").textContent = profile.main_language || "Python";
       $("location-text").textContent = (profile.location || "Toshkent").split(",")[0];
-      if (profile.avatar_url) {
-        $("avatar").onload = () => { $("avatar").hidden = false; };
-        $("avatar").alt = profile.name;
-        $("avatar").src = safeUrl(profile.avatar_url);
-      }
+      $("answer-body").textContent = JSON.stringify(profile, null, 2);
+      $("answer-status").textContent = "/api/profile/ javobi";
       renderSkills(skills);
       renderProjects(projects);
       $("contacts-list").replaceChildren(...(profile.contacts || []).map((contact) => {
         const a = link(contact.url);
-        a.append(make("span", contact.label), make("span", "↗"));
+        a.textContent = `${contact.label} ↗`;
         return a;
       }));
     };
@@ -476,13 +470,10 @@ Vaqt va hajm haqiqiy, shahar esa ramziy sxema.</pre>
     $("contact-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget, button = form.querySelector("button");
-      const say = (text, type) => {
-        $("form-status").textContent = text;
-        $("form-status").className = `form-status ${type}`;
-      };
+      const say = (text) => { $("form-status").textContent = text; };
       button.disabled = true;
       button.textContent = "Yuborilmoqda...";
-      say("", "");
+      say("");
       try {
         const res = await fetch("/api/contact/", {
           method: "POST",
@@ -491,16 +482,16 @@ Vaqt va hajm haqiqiy, shahar esa ramziy sxema.</pre>
         });
         if (res.ok) {
           form.reset();
-          say("Rahmat! Xabaringiz yuborildi.", "ok");
+          say("Rahmat! Xabaringiz yuborildi.");
         } else if (res.status === 429) {
-          say("Juda ko‘p xabar yuborildi. Birozdan keyin urinib ko‘ring.", "error");
+          say("Juda ko‘p xabar yuborildi. Birozdan keyin urinib ko‘ring.");
         } else if (res.status === 400) {
-          say("Barcha maydonlarni to‘g‘ri to‘ldiring.", "error");
+          say("Barcha maydonlarni to‘g‘ri to‘ldiring.");
         } else {
-          say("Xabar yuborilmadi. Keyinroq urinib ko‘ring.", "error");
+          say("Xabar yuborilmadi. Keyinroq urinib ko‘ring.");
         }
       } catch {
-        say("Internet aloqasini tekshirib, qayta urinib ko‘ring.", "error");
+        say("Internet aloqasini tekshirib, qayta urinib ko‘ring.");
       } finally {
         button.disabled = false;
         button.textContent = "Yuborish";
