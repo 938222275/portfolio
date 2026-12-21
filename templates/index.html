@@ -63,17 +63,36 @@
     .facts dt { color: var(--soft); }
     .facts dd { font-size: clamp(26px, 3.6vw, 62px); font-weight: 700; font-stretch: 112%; line-height: 1.15; letter-spacing: -.03em; }
 
-    #about { padding-top: 0; }
-    .job { position: sticky; top: 92px; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); min-height: min(76svh, 760px); margin-top: clamp(32px, 5vw, 80px); overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
-    .shot { display: grid; place-items: center; overflow: hidden; background: #121316; }
-    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
-    .job:hover img { transform: scale(1.03); }
-    .shot.word { padding: 40px 20px; background: var(--hot); color: #14100e; font-size: clamp(22px, 4.1vw, 76px); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -.045em; }
-    .meta { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 2.8vw, 48px); }
-    .meta h3 { font-size: clamp(36px, 4vw, 72px); overflow-wrap: break-word; }
-    .meta p { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5; }
-    .meta p + p { margin-top: 12px; color: var(--soft); font-size: 17px; }
-    .meta b { display: inline-block; margin-top: 18px; padding-bottom: 3px; border-bottom: 2px solid var(--hot); }
+    #projects { padding: clamp(80px, 12vw, 200px) 0 0; }
+    #projects h2 { padding: 0 max(4vw, 16px) clamp(40px, 6vw, 90px); }
+    .job { --p: 1; --c: 0; --mx: 0; --my: 0; position: sticky; top: 0; display: block; height: 100svh; min-height: 560px; overflow: hidden; background: var(--field); color: #fff; }
+    .job + .job { margin-top: 40svh; }
+    .job:nth-child(3n + 1) { --field: #0a4a45; --glow: #2fd6bd; }
+    .job:nth-child(3n + 2) { --field: #1b4dff; --glow: #8fb4ff; }
+    .job:nth-child(3n) { --field: #b3260f; --glow: #ffb08f; }
+    .job::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 72% 50%, var(--glow), transparent 58%); opacity: calc(.12 + var(--p) * .38); }
+    .job::after { content: ""; position: absolute; inset: 0; background: #0f1012; opacity: calc(var(--c) * .75); pointer-events: none; }
+    .job:focus-visible { outline-offset: -8px; outline-color: #fff; }
+    .inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: center; gap: clamp(24px, 4vw, 72px); height: 100%; padding: 84px max(4vw, 16px) 40px; transform: scale(calc(1 - var(--c) * .1)); }
+    .shot { order: 1; perspective: 1300px; }
+    .plane { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #0f1012; box-shadow: 0 50px 90px -30px #000b; transform: translateY(calc((1 - var(--p)) * 34%)) rotateX(calc((1 - var(--p)) * 62deg + var(--my) * -7deg)) rotateY(calc(-13deg + var(--p) * 6deg + var(--mx) * 11deg)) rotateZ(calc((1 - var(--p)) * -9deg)) scale(calc(.72 + var(--p) * .28)); }
+    .plane img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .plane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, #ffffff3d 50%, transparent 60%); transform: translateX(calc(-90% + var(--p) * 190%)); }
+    .word { display: flex; flex-direction: column; justify-content: center; background: #0b1f73; font-size: clamp(30px, 5vw, 92px); font-weight: 700; font-stretch: 112%; line-height: 1.12; letter-spacing: -.045em; white-space: nowrap; }
+    .word span { width: max-content; color: #5f86ff; animation: drift 38s linear infinite; }
+    .word span:nth-child(even) { animation-direction: reverse; }
+    .word span:nth-child(4) { color: #fff; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+    .meta { transform: translateY(calc((1 - var(--p)) * 140px)); opacity: calc(var(--p) * 1.6 - .6); }
+    .meta h3 { font-size: clamp(46px, 6.6vw, 124px); }
+    .meta p { margin-top: 28px; max-width: 30em; font-size: clamp(18px, 1.45vw, 23px); line-height: 1.45; }
+    .meta p + p { margin-top: 14px; font-size: 17px; }
+    .meta b { display: inline-grid; place-items: center; min-height: 56px; margin-top: 30px; padding: 0 28px; border-radius: 4px; background: #fff; color: #121316; transition: transform .25s; }
+    .job:hover b { transform: translateX(10px); }
+
+    .split .w { display: inline-block; overflow: hidden; padding: .06em .05em .2em 0; margin: -.06em -.05em -.2em 0; vertical-align: top; white-space: nowrap; }
+    .split .w i { display: inline-block; font-style: normal; transform: translateY(125%) rotate(14deg); transform-origin: 0 100%; transition: transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 35ms); }
+    .split.in .w i { transform: none; }
 
     .post { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.2fr); gap: 12px 32px; align-items: baseline; margin-top: clamp(56px, 7vw, 120px); padding-block: 32px; border-block: 1px solid var(--line); }
     .post h3 { font-size: clamp(36px, 5.4vw, 96px); }
@@ -97,38 +116,46 @@
     .answer p { padding: 18px 24px; border-bottom: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
     .answer pre { margin: 0; height: 400px; padding: 20px 24px; overflow: auto; color: #d4d6da; font: 15px/1.65 Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-    .talk { background: var(--hot); color: #14100e; }
+    .talk { position: relative; overflow: hidden; background: #c9f24b; color: #11150a; }
+    .talk canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .talk > :not(canvas) { position: relative; }
+    .talk > div > div { align-self: start; background: #c9f24b; box-shadow: 0 0 36px 36px #c9f24b; }
+    .talk h2 { font-size: clamp(44px, 10vw, 190px); }
     .talk > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px clamp(24px, 6vw, 120px); margin-top: clamp(40px, 6vw, 100px); }
     .talk p { font-size: 21px; line-height: 1.45; }
-    .talk :focus-visible { outline-color: #14100e; }
+    .talk a:focus-visible { outline-color: #11150a; }
     .links { display: grid; margin-top: 24px; }
-    .links a { padding: 14px 0; border-top: 1px solid #14100e; font-size: 24px; font-weight: 700; }
-    .links a:hover { color: #fff; }
-    form { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+    .links a { padding: 14px 0; border-top: 2px solid; font-size: clamp(26px, 2.6vw, 42px); font-weight: 700; letter-spacing: -.02em; transition: padding .25s; }
+    .links a:hover { padding-left: 16px; }
+    form { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; padding: clamp(22px, 3.2vw, 56px); border-radius: 12px; background: #11150a; color: #f6f8ee; }
     label { display: block; font-weight: 600; }
     label:nth-of-type(3) { grid-column: 1 / -1; }
-    input, textarea { display: block; width: 100%; min-height: 56px; padding: 10px 0; border: 0; border-bottom: 2px solid #14100e; border-radius: 0; background: none; font-size: 22px; font-weight: 500; }
-    ::placeholder { color: #14100e; opacity: .6; }
+    input, textarea { display: block; width: 100%; min-height: 56px; padding: 10px 0; border: 0; border-radius: 0; background: linear-gradient(#c9f24b, #c9f24b) 0 100% / 0 3px no-repeat, linear-gradient(#6f7660, #6f7660) 0 100% / 100% 1px no-repeat; transition: background-size .5s cubic-bezier(.16, 1, .3, 1); font-size: 22px; font-weight: 500; }
+    input:focus, textarea:focus { outline: 0; background-size: 100% 3px, 100% 1px; }
+    ::placeholder { color: #a4ab95; opacity: 1; }
     textarea { min-height: 130px; resize: vertical; }
-    form .cta { justify-self: start; background: #14100e; color: #fff; }
-    form .cta:hover { background: #34251f; }
+    form .cta { justify-self: start; background: #c9f24b; color: #11150a; }
+    form .cta:hover { background: #dcff6a; }
     .hp-field { position: absolute; left: -9999px; }
     .form-status { align-self: center; font-weight: 700; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px max(4vw, 16px); color: var(--soft); }
 
     @supports (animation-timeline: view()) {
       @media (prefers-reduced-motion: no-preference) {
-        h2, .row, .facts, .post, .bio p { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+        h2:not(.split), .row, .facts, .post, .bio p { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
         @keyframes rise { from { opacity: .15; transform: translateY(56px); } }
       }
     }
     @media (max-width: 860px) {
-      .bio, .job, .post, .row, .api, .talk > div { grid-template-columns: minmax(0, 1fr); }
+      .bio, .inner, .post, .row, .api, .talk > div { grid-template-columns: minmax(0, 1fr); }
       .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bio { gap: 20px; }
-      .job { position: static; min-height: 0; }
-      .shot { aspect-ratio: 4 / 3; }
-      .shot.word { aspect-ratio: 16 / 9; }
+      .inner { align-content: center; gap: 28px; padding-block: 84px 24px; }
+      .shot { order: 0; }
+      .talk { padding-block: 120px 330px; }
+      .talk canvas { top: auto; height: 460px; }
+      .meta p { margin-top: 16px; }
+      .meta b { margin-top: 20px; }
       .service { justify-content: flex-end; min-height: 100svh; padding-bottom: 48px; }
       .service > * { width: 100%; }
       .service p { margin-top: 14px; }
@@ -137,10 +164,14 @@
       .menu a { padding: 0 9px; }
       .answer pre { height: 300px; }
     }
+    @media (max-height: 559px) {
+      .job { position: relative; height: auto; }
+      .job + .job { margin-top: 0; }
+    }
     @media (max-width: 520px) {
       form { grid-template-columns: minmax(0, 1fr); }
     }
-    @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { *, html { animation: none !important; transition: none !important; scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -169,7 +200,7 @@
 
   <main>
     <section class="band" id="projects">
-      <h2>Loyihalar</h2>
+      <h2 data-split>Loyihalar</h2>
       <div id="projects-list"></div>
     </section>
 
@@ -207,7 +238,8 @@
     </section>
 
     <section class="band talk" id="contacts">
-      <h2>Birga ishlaymizmi?</h2>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <h2 data-split>Birga ishlaymizmi?</h2>
       <div>
         <div>
           <p>Loyiha, ish taklifi yoki savol bo‘lsa, yozing.</p>
@@ -434,6 +466,139 @@
     }), { rootMargin: "-45% 0px -54%" });
     menuLinks.forEach((a) => menuWatch.observe(document.querySelector(a.hash)));
 
+    /* ---- Harflab chiqadigan sarlavhalar ---- */
+    if (!calm) {
+      const splitWatch = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        entry.target.classList.toggle("in", entry.isIntersecting);
+      }), { threshold: 0.2 });
+      document.querySelectorAll("[data-split]").forEach((title) => {
+        const text = title.textContent;
+        let i = 0;
+        title.setAttribute("aria-label", text);
+        title.replaceChildren(...text.split(" ").flatMap((word, n) => {
+          const box = make("span", "", "w");
+          box.setAttribute("aria-hidden", "true");
+          box.append(...[...word].map((letter) => {
+            const el = make("i", letter);
+            el.style.setProperty("--i", i++);
+            return el;
+          }));
+          return n ? [" ", box] : [box];
+        }));
+        title.classList.add("split");
+        splitWatch.observe(title);
+      });
+    }
+
+    /* ---- Aloqa bo'limidagi to'lqin: yozganda va xabar yuborilganda zarba tarqaladi ---- */
+    const waveVertex = `
+      attribute vec2 p;
+      uniform float t, aspect, dot; uniform vec2 mouse; uniform vec3 pulse[4];
+      varying float alpha;
+      void main() {
+        vec2 w = vec2((p.x - .5) * 16., p.y * 11.);
+        float y = sin(w.x * .55 + t * .7) * .34 + sin(w.y * .8 - t * .9 + w.x * .3) * .3 + sin((w.x + w.y) * 1.3 + t * 1.3) * .1;
+        vec2 m = vec2(mouse.x * 6., 2.5 + mouse.y * 3.);
+        y += .75 * exp(-dot(w - m, w - m) * .35);
+        float hit = 0.;
+        for (int i = 0; i < 4; i++) {
+          float d = distance(w, vec2(pulse[i].z, 2.)) - pulse[i].x * 6.5;
+          hit += pulse[i].y * exp(-d * d * 2.2) * exp(-pulse[i].x * .9);
+        }
+        y += hit * 1.3;
+        float z = w.y + 2.6;
+        gl_Position = vec4(w.x * 1.7 / aspect, (y - 2.1) * 1.7 + z * .42, 0., z);
+        gl_PointSize = DOT * (1. + hit * 1.2) * 9. / z;
+        alpha = clamp(1.25 - p.y * 1.1, .12, 1.) * (.55 + .45 * clamp(y + .5 + hit, 0., 1.));
+      }`.replace("aspect, dot;", "aspect, DOT;");
+    const waveFragment = `
+      precision mediump float;
+      varying float alpha;
+      void main() {
+        float d = length(gl_PointCoord - .5);
+        gl_FragColor = vec4(.067, .082, .04, 1.) * alpha * smoothstep(.5, .36, d);
+      }`;
+    const pulses = [0, 1, 2, 3].map(() => [99, 0, 0]);
+    let pulseAt = 0, lastPulse = 0;
+    const sendPulse = (power, x = 2.5) => {
+      const now = performance.now();
+      if (power < 1 && now - lastPulse < 220) return;
+      lastPulse = now;
+      pulses[pulseAt] = [0, power, x];
+      pulseAt = (pulseAt + 1) % 4;
+    };
+    const startWave = () => {
+      const canvas = $("wave"), gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
+      if (!gl) { canvas.remove(); return; }
+      const program = gl.createProgram();
+      [[gl.VERTEX_SHADER, waveVertex], [gl.FRAGMENT_SHADER, waveFragment]].forEach(([type, source]) => {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+      });
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(program));
+        canvas.remove();
+        return;
+      }
+      gl.useProgram(program);
+      const columns = innerWidth < 700 ? 90 : 170, rows = 70, points = new Float32Array(columns * rows * 2);
+      for (let i = 0; i < columns * rows; i++) {
+        points[i * 2] = (i % columns) / (columns - 1);
+        points[i * 2 + 1] = Math.floor(i / columns) / (rows - 1);
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+      const slot = gl.getAttribLocation(program, "p");
+      gl.enableVertexAttribArray(slot);
+      gl.vertexAttribPointer(slot, 2, gl.FLOAT, false, 0, 0);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      const at = (name) => gl.getUniformLocation(program, name);
+      const uTime = at("t"), uAspect = at("aspect"), uDot = at("DOT"), uMouse = at("mouse"), uPulse = at("pulse[0]");
+      const aim = [0, 0], eye = [0, 0];
+      let last = 0, clock = 0, frame = 0, visible = false;
+      const resize = () => {
+        const k = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(canvas.clientWidth * k);
+        canvas.height = Math.round(canvas.clientHeight * k);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform1f(uAspect, Math.max(0.75, canvas.width / canvas.height));
+        gl.uniform1f(uDot, 2.6 * k);
+      };
+      const draw = () => {
+        gl.uniform1f(uTime, clock);
+        gl.uniform2f(uMouse, eye[0], eye[1]);
+        gl.uniform3fv(uPulse, pulses.flat());
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.POINTS, 0, columns * rows);
+      };
+      const tick = (now) => {
+        const step = Math.min(now - last, 50) / 1000;
+        last = now;
+        clock += step;
+        pulses.forEach((pulse) => { pulse[0] += step; });
+        [0, 1].forEach((i) => { eye[i] += (aim[i] - eye[i]) * 0.06; });
+        draw();
+        frame = visible ? requestAnimationFrame(tick) : 0;
+      };
+      new ResizeObserver(() => { resize(); draw(); }).observe(canvas);
+      if (calm) return;
+      $("contacts").addEventListener("pointermove", (e) => {
+        const box = canvas.getBoundingClientRect();
+        aim[0] = ((e.clientX - box.left) / box.width) * 2 - 1;
+        aim[1] = 1 - ((e.clientY - box.top) / box.height) * 2;
+      });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+      }).observe(canvas);
+      $("contact-form").addEventListener("input", () => sendPulse(0.45));
+    };
+    startWave();
+
     /* ---- API sinovi ---- */
     const ask = async (button) => {
       const buttons = $("calls").querySelectorAll("button"), path = `/api/${button.dataset.api}/`;
@@ -485,29 +650,53 @@
       "ugaz.uz": "{% static 'core/ugaz.jpg' %}",
       "islomkeldibekov.pythonanywhere.com": "{% static 'core/portfolio.jpg' %}",
     };
+    // --p: karta ekranga qanchalik kirgani, --c: keyingi karta uni qanchalik yopgani.
+    const moveProjects = () => {
+      if (calm) return;
+      const cards = [...$("projects-list").querySelectorAll(".job")];
+      const shown = cards.map((card) => Math.min(1, Math.max(0, 1 - card.getBoundingClientRect().top / innerHeight)));
+      cards.forEach((card, i) => {
+        card.style.setProperty("--p", (1 - (1 - shown[i]) ** 1.6).toFixed(4));
+        card.style.setProperty("--c", (shown[i + 1] || 0).toFixed(4));
+      });
+    };
+    let moving = 0;
+    const queueMove = () => { moving = moving || requestAnimationFrame(() => { moving = 0; moveProjects(); }); };
+    addEventListener("scroll", queueMove, { passive: true });
+    addEventListener("resize", queueMove);
+
     const renderProjects = (projects) => {
       $("projects-list").replaceChildren(...projects.map((project) => {
         const title = clean(project.title), card = link(project.url, "job");
         const url = safeUrl(project.url), host = url.startsWith("http") ? new URL(url).hostname : "";
         const isTelegram = host === "t.me";
-        const shot = make("div", "", "shot"), meta = make("div", "", "meta"), text = make("div");
+        const shot = make("div", "", "shot"), plane = make("div", "", "plane"), inner = make("div", "", "inner"), meta = make("div", "", "meta");
         const showWord = () => {
-          shot.classList.add("word");
-          shot.textContent = isTelegram ? `@${new URL(url).pathname.slice(1)}` : title;
+          const label = isTelegram ? `@${new URL(url).pathname.slice(1)}` : title;
+          plane.classList.add("word");
+          plane.setAttribute("aria-hidden", "true");
+          plane.replaceChildren(...Array.from({ length: 7 }, () => make("span", `${label}\u2002`.repeat(6))));
         };
         const sources = [project.image_url && safeUrl(project.image_url), shots[host]].filter(Boolean);
         const img = new Image();
         img.alt = `${title} ko‘rinishi`;
         const next = () => { if (sources.length) img.src = sources.shift(); else showWord(); };
         img.onerror = next;
-        img.onload = () => shot.replaceChildren(img);
+        img.onload = () => plane.replaceChildren(img);
         next();
-        text.append(make("p", clean(project.description)), make("p", clean(project.tech_stack)), make("b", isTelegram ? "Botni ochish" : "Saytni ochish"));
-        meta.append(make("h3", title), text);
-        card.append(shot, meta);
+        meta.append(make("h3", title), make("p", clean(project.description)), make("p", clean(project.tech_stack)), make("b", isTelegram ? "Botni ochish" : "Saytni ochish"));
+        shot.append(plane);
+        inner.append(meta, shot);
+        card.append(inner);
+        card.addEventListener("pointermove", (e) => {
+          if (calm || e.pointerType === "touch") return;
+          card.style.setProperty("--mx", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+          card.style.setProperty("--my", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+        });
         return card;
       }));
       if (!projects.length) $("projects-list").append(make("p", "Loyihalar tez orada qo‘shiladi."));
+      moveProjects();
     };
 
     const load = async () => {
@@ -548,6 +737,7 @@
         });
         if (res.ok) {
           form.reset();
+          sendPulse(1.6);
           say("Rahmat! Xabaringiz yuborildi.");
         } else if (res.status === 429) {
           say("Juda ko‘p xabar yuborildi. Birozdan keyin urinib ko‘ring.");
