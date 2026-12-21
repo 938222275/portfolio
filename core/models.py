@@ -74,3 +74,19 @@ class Contact(models.Model):
 
     def __str__(self):
         return self.label
+
+
+class ContactMessage(models.Model):
+    name = models.CharField('Ism', max_length=100)
+    contact = models.CharField('Email, telefon yoki Telegram', max_length=150)
+    message = models.TextField('Xabar', max_length=2000)
+    is_read = models.BooleanField('O‘qilgan', default=False)
+    created_at = models.DateTimeField('Yuborilgan vaqti', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Xabar'
+        verbose_name_plural = 'Kelgan xabarlar'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.name} ({self.contact})'

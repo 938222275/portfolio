@@ -120,9 +120,14 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_THROTTLE_RATES': {
         'anon': '60/min',
+        'contact': '10/hour',
     },
 }
 
 SWAGGER_SETTINGS = {
     'USE_SESSION_AUTH': False,
 }
+
+# Aloqa formasidagi xabarlarni Telegram'ga yuborish (bo'sh bo'lsa, faqat bazaga saqlanadi)
+TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '')
+TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', '')

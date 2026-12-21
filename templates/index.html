@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Backend Portfolio</title>
+  <title>{{ seo_title }}</title>
+  <meta name="description" content="{{ seo_description }}">
+  <link rel="canonical" href="{{ page_url }}">
+  <meta name="theme-color" content="#070616">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="{{ seo_title }}">
+  <meta property="og:description" content="{{ seo_description }}">
+  <meta property="og:url" content="{{ page_url }}">
+  {% if seo_image %}<meta property="og:image" content="{{ seo_image }}">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{{ json_ld }}</script>
   <style>
     :root {
       --bg: #070616;
@@ -730,6 +741,71 @@
       font-family: var(--mono);
     }
 
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(7, 6, 22, 0.6);
+      color: var(--text);
+      font: 400 1rem var(--sans);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .field input:focus-visible,
+    .field textarea:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 1px;
+    }
+
+    .contact-form .btn-primary {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .contact-form .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .form-status:empty { display: none; }
+    .form-status.ok { color: #4ade80; }
+    .form-status.error { color: #fca5a5; }
+
     .location-note {
       font-size: 0.84rem;
       color: var(--sub);
@@ -852,17 +928,17 @@
 
       <div class="hero-anim d2">
         <div class="name-row">
-          <h1 class="name" id="profile-name"></h1><span class="cursor"></span>
+          <h1 class="name" id="profile-name">{{ profile_name }}</h1><span class="cursor"></span>
           <svg class="verified" viewBox="0 0 24 24" fill="none" aria-label="Verified">
             <circle cx="12" cy="12" r="10" fill="#3b82f6"/>
             <path d="M8.5 12.5l2.3 2.3 4.8-5.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <p class="role" id="profile-title">Python Backend Developer</p>
+        <p class="role" id="profile-title">{{ profile_title }}</p>
       </div>
 
       <div class="bio-wrapper hero-anim d3">
-          <p class="bio collapsed" id="profile-bio">Yuklanmoqda...</p>
+          <p class="bio collapsed" id="profile-bio">{{ profile_bio|default:"Yuklanmoqda..." }}</p>
           <button id="bio-toggle" class="bio-toggle" type="button" hidden>
               Batafsil
           </button>
@@ -963,6 +1039,26 @@
         <h2>Men bilan bog‘laning</h2>
         <p>Savol yoki hamkorlik uchun yozing</p>
       </div>
+
+      <form class="contact-form" id="contact-form">
+        <label class="field">
+          Ismingiz
+          <input type="text" name="name" maxlength="100" autocomplete="name" required>
+        </label>
+        <label class="field">
+          Email, telefon yoki Telegram
+          <input type="text" name="contact" maxlength="150" placeholder="@username" required>
+        </label>
+        <label class="field">
+          Xabar
+          <textarea name="message" maxlength="2000" required></textarea>
+        </label>
+        <div class="hp-field" aria-hidden="true">
+          <input type="text" name="hp_field" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn-primary" type="submit">Yuborish</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
 
       <div class="stack-col" id="contacts-list">
         <div class="card empty">Yuklanmoqda...</div>
@@ -1370,6 +1466,43 @@
         document.getElementById("profile-bio").textContent = "Ma'lumotlarni yuklab bo'lmadi.";
       }
     }
+
+    document.getElementById("contact-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button");
+      const statusBox = document.getElementById("form-status");
+      const showStatus = (text, type) => {
+        statusBox.textContent = text;
+        statusBox.className = `form-status ${type}`;
+      };
+
+      button.disabled = true;
+      button.textContent = "Yuborilmoqda...";
+      showStatus("", "");
+      try {
+        const res = await fetch("/api/contact/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (res.ok) {
+          form.reset();
+          showStatus("Rahmat! Xabaringiz yuborildi.", "ok");
+        } else if (res.status === 429) {
+          showStatus("Juda ko‘p xabar yuborildi. Birozdan keyin urinib ko‘ring.", "error");
+        } else if (res.status === 400) {
+          showStatus("Barcha maydonlarni to‘g‘ri to‘ldiring.", "error");
+        } else {
+          showStatus("Xabar yuborilmadi. Keyinroq urinib ko‘ring.", "error");
+        }
+      } catch (err) {
+        showStatus("Internet aloqasini tekshirib, qayta urinib ko‘ring.", "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Yuborish";
+      }
+    });
 
     loadPortfolio();
   </script>

@@ -1,8 +1,11 @@
+from unittest.mock import patch
+
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework import status
-from .models import Contact, Profile, Project, Skill
+from .models import Contact, ContactMessage, Profile, Project, Skill
 
 
 class PortfolioAPITests(TestCase):
@@ -79,3 +82,57 @@ class PortfolioAPITests(TestCase):
         bad_contact = Contact(label='XSS', url='javascript:alert(1)')
         with self.assertRaises(ValidationError):
             bad_contact.full_clean()
+
+
+@override_settings(TELEGRAM_BOT_TOKEN='', TELEGRAM_CHAT_ID='')
+class ContactFormTests(TestCase):
+    data = {'name': 'Ali', 'contact': '@ali', 'message': 'Salom'}
+
+    def setUp(self):
+        cache.clear()
+
+    def send(self, **extra):
+        return self.client.post('/api/contact/', {**self.data, **extra}, content_type='application/json')
+
+    def test_message_is_saved(self):
+        self.assertEqual(self.send().status_code, status.HTTP_201_CREATED)
+        self.assertEqual(ContactMessage.objects.get().message, 'Salom')
+
+    def test_invalid_message_is_rejected(self):
+        self.assertEqual(self.send(message=' ').status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(self.send(message='a' * 2001).status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertFalse(ContactMessage.objects.exists())
+
+    def test_honeypot_message_is_not_saved(self):
+        self.assertEqual(self.send(hp_field='spam').status_code, status.HTTP_201_CREATED)
+        self.assertFalse(ContactMessage.objects.exists())
+
+    def test_rate_limit(self):
+        codes = [self.send().status_code for _ in range(11)]
+        self.assertEqual(codes[-2:], [status.HTTP_201_CREATED, status.HTTP_429_TOO_MANY_REQUESTS])
+
+    @override_settings(TELEGRAM_BOT_TOKEN='token', TELEGRAM_CHAT_ID='1')
+    def test_telegram_is_notified(self):
+        with patch('core.telegram.urlopen') as urlopen:
+            self.send()
+        self.assertIn(b'Salom', urlopen.call_args.kwargs['data'])
+
+    @override_settings(TELEGRAM_BOT_TOKEN='token', TELEGRAM_CHAT_ID='1')
+    def test_telegram_failure_keeps_message(self):
+        with patch('core.telegram.urlopen', side_effect=OSError), self.assertLogs('core.telegram', 'ERROR'):
+            self.assertEqual(self.send().status_code, status.HTTP_201_CREATED)
+        self.assertTrue(ContactMessage.objects.exists())
+
+
+class SeoTests(TestCase):
+    def test_meta_tags_are_rendered_and_escaped(self):
+        Profile.objects.create(name='Islom', title='Backend', bio='</script><b>"bio"')
+        response = self.client.get('/')
+        self.assertContains(response, '<title>Islom — Backend</title>')
+        self.assertContains(response, '<link rel="canonical" href="https://testserver/">')
+        self.assertContains(response, 'property="og:title"')
+        self.assertNotContains(response, '</script><b>')
+
+    def test_robots_and_sitemap(self):
+        self.assertContains(self.client.get('/robots.txt'), 'Sitemap: https://testserver/sitemap.xml')
+        self.assertContains(self.client.get('/sitemap.xml'), '<loc>https://testserver/</loc>')

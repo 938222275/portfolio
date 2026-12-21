@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Contact, Profile, Project, Skill
+from .models import Contact, ContactMessage, Profile, Project, Skill
 
 
 @admin.register(Profile)
@@ -23,3 +23,15 @@ class ProjectAdmin(admin.ModelAdmin):
 class ContactAdmin(admin.ModelAdmin):
     list_display = ('label', 'url', 'order')
     list_editable = ('order',)
+
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('name', 'contact', 'created_at', 'is_read')
+    list_editable = ('is_read',)
+    list_filter = ('is_read', 'created_at')
+    search_fields = ('name', 'contact', 'message')
+    readonly_fields = ('name', 'contact', 'message', 'created_at')
+
+    def has_add_permission(self, request):
+        return False

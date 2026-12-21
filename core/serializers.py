@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Contact, Profile, Project, Skill
+from .models import Contact, ContactMessage, Profile, Project, Skill
 
 
 class ContactSerializer(serializers.ModelSerializer):
@@ -41,3 +41,9 @@ class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
         fields = ('id', 'title', 'description', 'tech_stack', 'url', 'image_url')
+
+
+class ContactMessageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactMessage
+        fields = ('name', 'contact', 'message')
