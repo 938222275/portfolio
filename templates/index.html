@@ -23,7 +23,7 @@
     :root { color-scheme: dark; --bg: #0f1012; --panel: #191b1f; --line: #34373d; --ink: #f3f2ef; --soft: #b2b4b9; --hot: #ff5630; }
     * { box-sizing: border-box; min-width: 0; }
     html { scroll-behavior: smooth; }
-    #projects { scroll-margin-top: 72px; }
+    #about { scroll-margin-top: 110px; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.6 Archivo, "Segoe UI", Arial, sans-serif; overflow-x: clip; }
     h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
     h1, h2, h3 { font-weight: 700; font-stretch: 112%; line-height: .95; letter-spacing: -.035em; }
@@ -34,14 +34,21 @@
     ::selection { background: var(--hot); color: #0f1012; }
     .band { padding: clamp(80px, 12vw, 200px) max(4vw, 16px); }
 
-    .hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: max(100svh, 600px); padding-block: 20px clamp(24px, 3.4vw, 52px); overflow: hidden; background: radial-gradient(circle at 74% 40%, #35201b, var(--bg) 52%); }
-    .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .hero > :not(canvas) { position: relative; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-weight: 500; }
-    .top nav { display: flex; gap: clamp(16px, 2.4vw, 40px); }
-    .top a { display: grid; place-items: center; min-height: 44px; }
-    .top a:hover, .links a:hover { color: var(--hot); }
-    .top span { font-variant-numeric: tabular-nums; }
+    .stage { position: relative; background: radial-gradient(circle at 74% 40%, #35201b, var(--bg) 52%); }
+    .stage canvas { position: sticky; top: 0; display: block; width: 100%; height: 100svh; }
+    .hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; margin-top: -100svh; padding-block: 90px clamp(24px, 3.4vw, 52px); }
+    .no-gl .hero { margin-top: 0; }
+    .clock { position: absolute; top: 34px; left: max(4vw, 16px); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .menu { position: fixed; z-index: 10; top: 16px; right: max(4vw, 16px); display: flex; padding: 4px; border: 1px solid #43464d; border-radius: 8px; background: #17181b; font-size: 16px; font-weight: 600; }
+    .menu a { display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 5px; transition: background .2s, color .2s; }
+    .menu a:hover { color: var(--hot); }
+    .menu a[aria-current] { background: var(--ink); color: #121316; }
+    .service { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 86svh; padding-inline: max(4vw, 16px); }
+    .service > * { width: min(46vw, 820px); }
+    .service h3 { font-size: clamp(40px, 6vw, 108px); }
+    .service p { margin-top: 26px; max-width: 34em; color: #d3d4d7; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; }
+    .service small { display: block; margin-top: 18px; color: var(--soft); font-size: 17px; }
+    .service:last-child { min-height: 110svh; }
     h1 { font-size: clamp(52px, 13.4vw, 300px); line-height: .84; letter-spacing: -.05em; margin-left: -.04em; text-wrap: balance; }
     .sub { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-top: clamp(24px, 3vw, 48px); }
     .sub p { font-size: clamp(19px, 1.9vw, 30px); line-height: 1.3; font-weight: 500; }
@@ -52,21 +59,27 @@
 
     .bio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 72px); color: var(--soft); }
     .bio p:first-child { grid-column: 1 / -1; margin-bottom: clamp(16px, 3vw, 48px); color: var(--ink); font-size: clamp(26px, 3.9vw, 70px); line-height: 1.16; letter-spacing: -.025em; font-weight: 500; }
-    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: clamp(56px, 7vw, 120px); padding-top: 28px; border-top: 1px solid var(--line); }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: clamp(56px, 7vw, 120px); }
     .facts dt { color: var(--soft); }
     .facts dd { font-size: clamp(26px, 3.6vw, 62px); font-weight: 700; font-stretch: 112%; line-height: 1.15; letter-spacing: -.03em; }
 
-    #projects { padding-top: 0; }
-    .job { display: block; margin-top: clamp(56px, 8vw, 140px); }
-    .shot { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--panel); }
-    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+    #about { padding-top: 0; }
+    .job { position: sticky; top: 92px; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); min-height: min(76svh, 760px); margin-top: clamp(32px, 5vw, 80px); overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .shot { display: grid; place-items: center; overflow: hidden; background: #121316; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
     .job:hover img { transform: scale(1.03); }
-    .shot.word { aspect-ratio: auto; padding: clamp(48px, 9vw, 170px) 20px; background: var(--hot); color: #14100e; font-size: clamp(22px, 5.6vw, 104px); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -.045em; }
-    .meta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px clamp(24px, 5vw, 90px); margin-top: 28px; }
-    .meta h3 { font-size: clamp(36px, 5.4vw, 96px); }
-    .meta p { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; }
+    .shot.word { padding: 40px 20px; background: var(--hot); color: #14100e; font-size: clamp(22px, 4.1vw, 76px); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -.045em; }
+    .meta { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 2.8vw, 48px); }
+    .meta h3 { font-size: clamp(36px, 4vw, 72px); overflow-wrap: break-word; }
+    .meta p { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5; }
     .meta p + p { margin-top: 12px; color: var(--soft); font-size: 17px; }
     .meta b { display: inline-block; margin-top: 18px; padding-bottom: 3px; border-bottom: 2px solid var(--hot); }
+
+    .post { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.2fr); gap: 12px 32px; align-items: baseline; margin-top: clamp(56px, 7vw, 120px); padding-block: 32px; border-block: 1px solid var(--line); }
+    .post h3 { font-size: clamp(36px, 5.4vw, 96px); }
+    .post p { color: var(--soft); font-size: 20px; }
+    .post p:last-child { color: var(--ink); }
+    #about h2 { margin-bottom: clamp(40px, 6vw, 100px); }
 
     .light { background: #eceae5; color: #121316; }
     .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 8px 32px; padding-block: clamp(24px, 2.8vw, 48px); border-top: 1px solid #b9b6ae; }
@@ -105,32 +118,38 @@
 
     @supports (animation-timeline: view()) {
       @media (prefers-reduced-motion: no-preference) {
-        h2, .job, .row, .facts, .bio p { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+        h2, .row, .facts, .post, .bio p { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
         @keyframes rise { from { opacity: .15; transform: translateY(56px); } }
       }
     }
     @media (max-width: 860px) {
-      .bio, .meta, .row, .api, .talk > div { grid-template-columns: minmax(0, 1fr); }
+      .bio, .job, .post, .row, .api, .talk > div { grid-template-columns: minmax(0, 1fr); }
       .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bio { gap: 20px; }
+      .job { position: static; min-height: 0; }
       .shot { aspect-ratio: 4 / 3; }
+      .shot.word { aspect-ratio: 16 / 9; }
+      .service { justify-content: flex-end; min-height: 100svh; padding-bottom: 48px; }
+      .service > * { width: 100%; }
+      .service p { margin-top: 14px; }
+      .clock { display: none; }
+      .menu { left: 16px; right: 16px; justify-content: space-between; font-size: 15px; }
+      .menu a { padding: 0 9px; }
       .answer pre { height: 300px; }
     }
     @media (max-width: 520px) {
-      .top span { display: none; }
-      .top nav { width: 100%; justify-content: space-between; }
       form { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) { *, html { transition: none !important; scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <header class="hero band" id="home">
+  <nav class="menu" id="menu" aria-label="Asosiy menyu"><a href="#services">Xizmatlar</a><a href="#projects">Loyihalar</a><a href="#about">Tajriba</a><a href="#skills">Stek</a><a href="#contacts">Aloqa</a></nav>
+
+  <div class="stage" id="stage">
     <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="top">
-      <span id="clock"></span>
-      <nav aria-label="Asosiy menyu"><a href="#projects">Loyihalar</a><a href="#skills">Stek</a><a href="#api">API</a><a href="#contacts">Aloqa</a></nav>
-    </div>
+    <header class="hero band" id="home">
+    <span class="clock" id="clock"></span>
     <div>
       <h1>{{ profile_name|default:"Backend Developer" }}</h1>
       <div class="sub">
@@ -138,22 +157,32 @@
         <a class="cta" href="#contacts">Bog‘lanish</a>
       </div>
     </div>
-  </header>
+    </header>
+    <section id="services" aria-label="Xizmatlar">
+      <article class="service"><h3>REST API ishlab chiqish</h3><p>Django REST Framework’da mobil ilova va saytlar uchun aniq, hujjatlangan va xavfsiz API yozaman.</p><small>Python, Django, DRF, Swagger</small></article>
+      <article class="service"><h3>Ma’lumotlar bazasi</h3><p>Jadvallar tuzilmasini loyihalayman, murakkab so‘rovlarni yozaman va tez-tez kerak bo‘ladigan ma’lumotni keshga olaman.</p><small>PostgreSQL, SQL, Redis</small></article>
+      <article class="service"><h3>Telegram botlar</h3><p>Eslatma, xabarnoma va kundalik ishlarni avtomatlashtiradigan botlar yarataman.</p><small>Python, aiogram</small></article>
+      <article class="service"><h3>Tizimni tezlashtirish</h3><p>Ishlab turgan backend’ni tahlil qilaman, sekin joylarini topib, kodini tartibga keltiraman.</p><small>Django ORM, SQL, Redis</small></article>
+      <article class="service"><h3>Serverga joylash</h3><p>Loyihani konteynerga o‘rab, serverda ishga tushiraman va barqaror ishlashini ta’minlayman.</p><small>Docker, Linux, Nginx, Gunicorn</small></article>
+    </section>
+  </div>
 
   <main>
-    <section class="band" id="about" aria-label="Men haqimda">
+    <section class="band" id="projects">
+      <h2>Loyihalar</h2>
+      <div id="projects-list"></div>
+    </section>
+
+    <section class="band" id="about">
+      <h2>Tajriba</h2>
       <div class="bio">{{ profile_bio|default:"Python va Django bilan ishonchli backend tizimlar yarataman."|linebreaks }}</div>
+      <div class="post"><p>Hozirgi ish joyim</p><h3>Uzinfocom</h3><p>Backend dasturchi</p></div>
       <dl class="facts">
         <div><dt>Tajriba, yil</dt><dd id="stat-exp">1+</dd></div>
         <div><dt>Yo‘nalish</dt><dd id="focus-area">Backend</dd></div>
         <div><dt>Asosiy til</dt><dd id="main-lang">Python</dd></div>
         <div><dt>Joylashuv</dt><dd id="location-text">Toshkent</dd></div>
       </dl>
-    </section>
-
-    <section class="band" id="projects">
-      <h2>Loyihalar</h2>
-      <div id="projects-list"></div>
     </section>
 
     <section class="band light" id="skills">
@@ -228,18 +257,24 @@
     /* ---- Bosh sahifadagi 3D server (WebGL bo'lmasa, oddiy gradient fon qoladi) ---- */
     const fragment = `
       precision highp float;
-      uniform vec2 size; uniform vec2 mouse; uniform float t;
-      const float GAP = .5;
+      uniform vec2 size; uniform vec2 mouse; uniform float angle, sway, open, act;
       mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+      float gap() { return .5 + .2 * open; }
+      float slot(vec3 p) { return clamp(floor(p.y / gap() + .5), -2., 2.); }
+      float lift(float i) { return open * smoothstep(1., 0., abs(i - act)); }
       vec3 cell(vec3 p) {
-        float i = clamp(floor(p.y / GAP + .5), -2., 2.);
-        p.y -= i * GAP;
-        p.xz *= rot(.55 + t * .12 + i * .16 * sin(t * .22 + .9));
+        float i = slot(p);
+        p.y -= i * gap();
+        p.xz *= rot(angle + i * .16 * sway * (1. - open));
+        p.z -= lift(i) * .75;
         return p;
       }
       float map(vec3 p) {
-        vec3 q = abs(cell(p)) - vec3(1.3, .15, .9);
-        return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - .035;
+        vec3 c = cell(p), q = abs(c) - vec3(1.3, .15, .9);
+        float d = length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - .035;
+        // Qo'shni server oldinga chiqqan bo'lishi mumkin: nur uning qatoridan sakrab o'tmasin.
+        float edge = gap() * .5 - abs(c.y);
+        return edge > 0. ? min(d, edge + .05) : d;
       }
       vec3 normal(vec3 p) {
         vec2 e = vec2(.0015, 0.);
@@ -254,7 +289,7 @@
       }
       float march(vec3 o, vec3 d, float far) {
         float s = 0.;
-        for (int i = 0; i < 70; i++) {
+        for (int i = 0; i < 90; i++) {
           float h = map(o + d * s);
           if (h < .002) return s;
           s += min(h * .75, .4);
@@ -272,7 +307,10 @@
         float vent = smoothstep(.3, .1, abs(fract(q.x * 9.) - .5)) * step(abs(q.x + .3), .778) * step(abs(q.y), .085);
         c *= 1. - .82 * side * vent;
         float led = smoothstep(.024, .012, length(vec2(abs(q.x - .92) - .07, q.y)));
-        c += side * led * vec3(1., .38, .2) * 1.6;
+        float on = lift(slot(p));
+        c *= mix(1., .45 + on, open);
+        c += side * led * vec3(1., .38, .2) * (1.6 + 2. * on);
+        c += on * side * smoothstep(.02, .008, abs(q.y + .12)) * step(abs(q.x), 1.2) * vec3(1., .3, .12) * 2.;
         return c * smoothstep(-.12, .1, map(p + n * .12) + .02);
       }
       void main() {
@@ -284,11 +322,11 @@
         vec3 f = normalize(-o), r = normalize(cross(f, vec3(0., 1., 0.))), u = cross(r, f);
         vec3 d = normalize(uv.x * r + uv.y * u + zoom * f);
         vec3 c = vec3(.0048, .0052, .0062) + vec3(.13, .03, .013) * exp(-1.5 * length(uv - vec2(.5, .1)));
-        float s = dot(cross(o, d), cross(o, d)) < 4.6 ? march(o, d, 11.) : -1.;
+        float s = dot(cross(o, d), cross(o, d)) < 7.5 ? march(o, d, 11.) : -1.;
         if (s > 0.) {
           c = metal(o + d * s, d);
         } else if (d.y < 0.) {
-          float g = (-1.42 - o.y) / d.y;
+          float g = (-1.42 - .42 * open - o.y) / d.y;
           vec3 p = o + d * g;
           float near = smoothstep(4.2, .8, length(p.xz));
           if (near > 0.) {
@@ -305,7 +343,8 @@
       }`;
     const startScene = () => {
       const canvas = $("scene"), gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
-      if (!gl) { canvas.remove(); return; }
+      const giveUp = () => { canvas.remove(); $("stage").classList.add("no-gl"); };
+      if (!gl) { giveUp(); return; }
       const program = gl.createProgram();
       [[gl.VERTEX_SHADER, "attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }"], [gl.FRAGMENT_SHADER, fragment]].forEach(([type, source]) => {
         const shader = gl.createShader(type);
@@ -316,7 +355,7 @@
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
         console.error(gl.getProgramInfoLog(program));
-        canvas.remove();
+        giveUp();
         return;
       }
       gl.useProgram(program);
@@ -326,7 +365,10 @@
       gl.bindAttribLocation(program, 0, "p");
       gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
       const at = (name) => gl.getUniformLocation(program, name);
-      const uSize = at("size"), uMouse = at("mouse"), uTime = at("t");
+      const uSize = at("size"), uMouse = at("mouse");
+      const uAngle = at("angle"), uSway = at("sway"), uOpen = at("open"), uAct = at("act");
+      const services = [...document.querySelectorAll(".service")];
+      let angle = 0.62, open = 0, act = 2;
       let budget = 1100000, visible = true, last = 0, slow = 0, clock = 0, frame = 0;
       const aim = [0, 0], eye = [0, 0];
       const resize = () => {
@@ -339,7 +381,10 @@
       };
       const draw = () => {
         gl.uniform2f(uMouse, eye[0], eye[1]);
-        gl.uniform1f(uTime, clock);
+        gl.uniform1f(uAngle, angle);
+        gl.uniform1f(uSway, Math.sin(clock * 0.22 + 0.9));
+        gl.uniform1f(uOpen, open);
+        gl.uniform1f(uAct, act);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
       const tick = (now) => {
@@ -349,6 +394,19 @@
         slow = gap > 30 && gap < 400 ? slow + 1 : Math.max(0, slow - 1);
         if (slow > 20 && budget > 200000) { budget *= 0.6; slow = 0; resize(); }
         clock += Math.min(gap, 50) / 1000;
+        // Xizmatlar qismida ustun ochiladi va o'qilayotgan xizmatning serveri oldinga chiqadi.
+        const middle = innerHeight / 2, ease = 1 - Math.exp(-Math.min(gap, 50) / 260);
+        const boxes = services.map((el) => el.getBoundingClientRect());
+        const inside = boxes[0].top < innerHeight * 0.55;
+        const current = Math.max(0, boxes.findLastIndex((b) => b.top < middle));
+        open += ((inside ? 1 : 0) - open) * ease;
+        act += (2 - current - act) * ease;
+        if (inside) {
+          const rest = 0.5 + Math.round((angle - 0.5) / (2 * Math.PI)) * 2 * Math.PI;
+          angle += (rest - angle) * ease;
+        } else {
+          angle += Math.min(gap, 50) / 1000 * 0.12;
+        }
         [0, 1].forEach((i) => { eye[i] += (aim[i] - eye[i]) * 0.04; });
         draw();
         frame = visible ? requestAnimationFrame(tick) : 0;
@@ -367,6 +425,14 @@
       }).observe(canvas);
     };
     startScene();
+
+    const menuLinks = [...$("menu").children];
+    const menuWatch = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      const item = menuLinks.find((a) => a.hash === `#${entry.target.id}`);
+      if (entry.isIntersecting) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    }), { rootMargin: "-45% 0px -54%" });
+    menuLinks.forEach((a) => menuWatch.observe(document.querySelector(a.hash)));
 
     /* ---- API sinovi ---- */
     const ask = async (button) => {
