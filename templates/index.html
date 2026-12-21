@@ -712,6 +712,7 @@
       $("location-text").textContent = (profile.location || "Toshkent").split(",")[0];
       $("answer-body").textContent = JSON.stringify(profile, null, 2);
       $("answer-status").textContent = "/api/profile/ javobi";
+      setTelegram(profile.contacts || []);
       renderSkills(skills);
       renderProjects(projects);
       $("contacts-list").replaceChildren(...(profile.contacts || []).map((contact) => {
@@ -722,10 +723,30 @@
     };
     load().catch(() => $("projects-list").replaceChildren(make("p", "Ma’lumotlarni yuklab bo‘lmadi. Sahifani yangilab ko‘ring.")));
 
+    // Telegram kontakti bo'lsa, forma mehmonning o'z Telegram'ida tayyor matnli chatni ham ochadi.
+    let telegramUser = "", sendLabel = "Yuborish";
+    const setTelegram = (contacts) => {
+      const match = contacts.map((c) => /^https?:\/\/(?:t\.me|telegram\.me)\/(\w{4,})\/?$/i.exec((c.url || "").trim())).find(Boolean);
+      if (!match) return;
+      telegramUser = match[1];
+      sendLabel = "Telegram orqali yuborish";
+      $("contact-form").querySelector("button").textContent = sendLabel;
+    };
+    const telegramLink = ({ name, contact, message }) => {
+      // Juda uzun havola ochilmasligi mumkin; to'liq matn baribir bazada saqlanadi.
+      const letters = [...message];
+      const short = letters.length > 700 ? `${letters.slice(0, 700).join("")}…` : message;
+      return `https://t.me/${telegramUser}?text=${encodeURIComponent(`Salom! Portfolio saytingizdan yozyapman.\n\nIsm: ${name}\nAloqa: ${contact}\n\n${short}`)}`;
+    };
+
     $("contact-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget, button = form.querySelector("button");
       const say = (text) => { $("form-status").textContent = text; };
+      const data = Object.fromEntries(new FormData(form));
+      const toTelegram = telegramUser && !data.hp_field;
+      // Brauzer bloklamasligi uchun yangi oyna javobni kutmasdan, bosish paytida ochiladi.
+      if (toTelegram) window.open(telegramLink(data), "_blank", "noopener");
       button.disabled = true;
       button.textContent = "Yuborilmoqda...";
       say("");
@@ -733,12 +754,12 @@
         const res = await fetch("/api/contact/", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          body: JSON.stringify(data),
         });
         if (res.ok) {
           form.reset();
           sendPulse(1.6);
-          say("Rahmat! Xabaringiz yuborildi.");
+          say(toTelegram ? "Telegram ochildi. U yerda ham yuborish tugmasini bosing." : "Rahmat! Xabaringiz yuborildi.");
         } else if (res.status === 429) {
           say("Juda ko‘p xabar yuborildi. Birozdan keyin urinib ko‘ring.");
         } else if (res.status === 400) {
@@ -750,7 +771,7 @@
         say("Internet aloqasini tekshirib, qayta urinib ko‘ring.");
       } finally {
         button.disabled = false;
-        button.textContent = "Yuborish";
+        button.textContent = sendLabel;
       }
     });
   </script>
